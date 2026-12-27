@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Macaw language game</title>
+<meta name="description" content="Learn English, Spanish, French and Portuguese from zero with short lessons, stories, games and ranks."><meta name="theme-color" content="#1b1838"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Macaw">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--c:#d7263d;--bg:light-dark(#fff,#15132e);--ink:light-dark(#1b1838,#f6f3ff);--soft:light-dark(#5a567a,#b9b4dc);--panel:light-dark(#f1effa,#24214a);--line:light-dark(#d9d5ee,#3d3970);--sun:#ffc918;--ok:light-dark(#0a7a4b,#57dba0);--okbg:light-dark(#d3f7e5,#0f3d33);--no:light-dark(#b3142b,#ff9aa8);--nobg:light-dark(#ffe0e4,#4a1a32)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.45 "Baloo 2","Noto Sans Devanagari",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,9vw,52px);line-height:1.02;font-weight:800;text-wrap:balance}h2{font-size:25px;line-height:1.15;font-weight:800}h3{font-size:19px;line-height:1.2;font-weight:700}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+#app{flex:1;overflow-y:auto;overflow-x:clip}.in{max-width:760px;margin:auto;padding:20px 16px 36px}.soft{color:var(--soft)}.sm{font-size:15px;line-height:1.35}
+.btn{display:block;width:100%;background:var(--c);color:#fff;font-weight:800;font-size:19px;border-radius:18px;padding:11px 18px;box-shadow:0 5px 0 color-mix(in srgb,var(--c),#000 32%)}.btn:active{transform:translateY(4px);box-shadow:0 1px 0 color-mix(in srgb,var(--c),#000 32%)}.btn:disabled{background:var(--line);color:var(--soft);box-shadow:none}.btn.sun{background:var(--sun);color:#1b1838;box-shadow:0 5px 0 #c99700}.btn.ghost{background:var(--panel);color:var(--ink);box-shadow:0 5px 0 var(--line)}
+.bar{height:14px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:var(--sun);transition:width .4s}
+.row{display:flex;align-items:center;gap:12px}.sp{justify-content:space-between}.g{display:grid;gap:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.hero{position:relative;overflow:hidden;color:#fff;background:var(--c)}.hero>svg.scene{position:absolute;inset:0;width:100%;height:100%}.hero .hin{position:relative;max-width:760px;margin:auto;padding:16px 16px 20px;min-height:400px;display:flex;flex-direction:column}
+.pills{display:flex;gap:8px;flex-wrap:wrap}.pill{display:inline-flex;align-items:center;gap:7px;background:#1b1838;color:#fff;border-radius:99px;padding:4px 14px;font-weight:700;font-size:16px;min-height:44px}.pill svg{width:20px;height:20px}
+.hero .bird{position:absolute;right:8px;bottom:104px;width:100px}.hero h1{color:#1b1838;max-width:9.5em}
+@media(min-width:800px){.hero{max-width:760px;margin:20px auto 0;border-radius:28px}}
+.langs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.langs button{background:var(--k);color:#fff;border-radius:20px;padding:12px 14px;text-align:left;font-size:22px;font-weight:800;line-height:1.1;box-shadow:0 5px 0 color-mix(in srgb,var(--k),#000 32%)}.langs small{display:block;font-size:15px;font-weight:500;margin-top:4px}.langs [aria-pressed=true]{outline:4px solid var(--sun);outline-offset:2px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--panel);border-radius:16px;padding:4px}.seg button{border-radius:12px;font-weight:700}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.f{width:100%;min-height:50px;border-radius:16px;border:2px solid var(--line);background:var(--bg);padding:8px 16px;font-size:18px}
+.unit{padding:22px 0 18px}.unit:nth-child(odd){background:var(--panel)}.unit .in{padding-block:0}.trail{position:relative;height:148px;margin-top:8px}.trail>svg{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;background:var(--c);color:#fff;font-size:32px;line-height:1;display:grid;place-items:center;box-shadow:0 6px 0 color-mix(in srgb,var(--c),#000 32%)}.node svg{width:36px}.node.lock{background:var(--line);box-shadow:0 6px 0 color-mix(in srgb,var(--line),#000 14%)}.node.lock span{opacity:.45;filter:grayscale(1)}.node.now{animation:hop 1.4s infinite}.node.boss{background:var(--sun);color:#1b1838;box-shadow:0 6px 0 #c99700}.st{position:absolute;width:70px;margin-left:-35px;margin-top:44px;text-align:center;font-size:17px;line-height:1;color:var(--soft)}.st b{color:light-dark(#a87800,#ffc918)}
+@keyframes hop{50%{transform:translateY(-6px)}}
+.tip{border-radius:18px;background:var(--sun);color:#1b1838;padding:12px 16px;margin-top:10px}
+nav{flex:none;background:var(--ink);color:var(--bg);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:4px max(4px,calc(50vw - 380px))}nav button{font-size:14px;font-weight:700;line-height:1.1;padding:6px 0;display:grid;justify-items:center;gap:2px;border-radius:14px}nav svg{width:26px;height:26px}nav [aria-current]{background:var(--sun);color:#1b1838}
+/* lesson */
+.les{height:100%;display:flex;flex-direction:column;max-width:760px;margin:auto}.top{display:flex;gap:12px;align-items:center;padding:10px 16px}.top .bar{flex:1}.x{width:44px;font-size:30px;line-height:1}.body{flex:1;overflow:auto;padding:8px 16px 20px;display:flex;flex-direction:column;gap:18px}.foot{padding:14px 16px 18px}.foot.ok{background:var(--okbg);color:var(--ok)}.foot.no{background:var(--nobg);color:var(--no)}.foot .btn{margin-top:10px}.foot.ok .btn{background:#0a7a4b;box-shadow:0 5px 0 #065133}.foot.no .btn{background:#b3142b;box-shadow:0 5px 0 #7a0b1b}
+.big{font-size:clamp(30px,8vw,42px);font-weight:800;line-height:1.12;text-wrap:balance}.pic{font-size:104px;line-height:1.1;text-align:center}.card{background:var(--panel);border-radius:28px;padding:22px 18px;text-align:center;margin:auto 0}
+.opts{display:grid;gap:12px;margin-top:auto}.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}.o{border:2px solid var(--line);box-shadow:0 4px 0 var(--line);background:var(--bg);border-radius:18px;padding:10px 14px;font-weight:700;font-size:19px;line-height:1.2;min-height:58px;overflow-wrap:break-word}.o:active{transform:translateY(3px);box-shadow:none}.o.sel{border-color:var(--c);box-shadow:0 4px 0 var(--c)}.o.ok{background:var(--okbg);border-color:var(--ok);box-shadow:0 4px 0 var(--ok)}.o.no{background:var(--nobg);border-color:var(--no);box-shadow:0 4px 0 var(--no);animation:sh .3s}.o.gone{visibility:hidden}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.say{display:inline-grid;place-items:center;width:56px;height:56px;flex:none;border-radius:18px;background:var(--c);color:#fff;box-shadow:0 5px 0 color-mix(in srgb,var(--c),#000 32%)}.say svg{width:30px}.say.huge{width:120px;height:120px;border-radius:36px;margin:auto}.say.huge svg{width:64px}.say.mini{width:44px;height:44px;border-radius:14px;box-shadow:none}.say.mini svg{width:24px}
+.ln{min-height:66px;border-bottom:3px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;padding-bottom:10px;align-content:flex-start}.tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:auto}.tiles .o,.ln .o{min-height:48px;padding:6px 14px}.used{opacity:.18;pointer-events:none}.keys{display:flex;flex-wrap:wrap;gap:6px}.keys button{width:44px;background:var(--panel);border-radius:12px;font-weight:700;font-size:20px}
+.stars{font-size:62px;line-height:1;color:var(--line)}.stars b{color:var(--sun);display:inline-block;animation:pop .5s both}@keyframes pop{0%{transform:scale(0) rotate(-60deg)}70%{transform:scale(1.25)}}
+.conf{position:absolute;top:-20px;width:11px;height:16px;border-radius:3px;animation:fall 2.6s linear both;pointer-events:none}@keyframes fall{to{transform:translateY(105vh) rotate(700deg)}}
+/* other views */
+.game{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:center;text-align:left;border-radius:26px;padding:16px;color:#fff;width:100%}.game svg{width:92px}.game p{font-size:16px;line-height:1.3}
+.mem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.mem .o{height:92px;padding:6px;font-size:16px}.mem .back{background:var(--c);border-color:var(--c);color:#fff}.mem svg{width:42px}
+.li{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.li .e{font-size:28px;width:38px;text-align:center;flex:none}.li .m{flex:1;line-height:1.2}.dots{display:flex;gap:3px;flex:none}.dots i{width:8px;height:20px;border-radius:3px;background:var(--line)}.dots i.on{background:var(--c)}
+.lad{display:grid;gap:6px}.lad div{display:flex;gap:12px;align-items:center;padding:7px 14px;border-radius:14px;background:var(--panel)}.lad .cur{background:var(--sun);color:#1b1838;font-weight:800}.lad .far{color:var(--soft)}.lad span:last-child{margin-left:auto;font-variant-numeric:tabular-nums}
+.tb{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:16px}.tb.me{background:var(--sun);color:#1b1838;font-weight:800}.tb .p{width:30px;font-weight:800;font-size:20px;text-align:center}.tb svg{width:38px;height:46px;flex:none}.tb .n{flex:1;overflow-wrap:anywhere;line-height:1.15}.tb small{font-weight:500;font-size:14px}
+.bad{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.bad div{background:var(--panel);border-radius:18px;padding:12px;line-height:1.2}.bad .off{color:var(--soft);background:none;box-shadow:inset 0 0 0 2px var(--line)}.bad b{display:block}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:130px;align-items:end;text-align:center;font-size:14px}.wk i{display:block;border-radius:8px 8px 3px 3px;background:var(--c);min-height:4px}
+.avs{display:flex;flex-wrap:wrap;gap:8px}.avs button{width:60px;border-radius:16px;padding:6px;background:var(--panel)}.avs [aria-pressed=true]{background:var(--sun)}.avs svg{width:100%;display:block}
+.mod{position:fixed;inset:0;background:#0b0920b0;display:grid;place-items:end center;padding:16px;z-index:9}.mod>div{background:var(--bg);border-radius:26px;padding:22px;width:100%;max-width:460px;display:grid;gap:14px}
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:16px;padding:10px 18px;font-weight:700;width:max-content;max-width:90vw;z-index:10}
+.lv{background:var(--c);color:#fff;font-size:24px;font-weight:800}.lv .in{padding-block:10px}
+.scn{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}.scn button{background:var(--panel);border-radius:22px;padding:12px;text-align:left;line-height:1.2;display:flex;flex-direction:column;gap:3px}.scn .em{font-size:40px;line-height:1.1}.scn small{color:var(--soft);font-size:14px}.scn small:last-child{margin-top:auto;padding-top:4px;color:var(--ink);font-weight:700}
+.bub{display:block;text-align:left;padding:10px 16px;border-radius:20px;max-width:86%;line-height:1.3;font-size:18px;background:var(--panel);width:fit-content}.bub.A{border-bottom-left-radius:4px}.bub.B{border-bottom-right-radius:4px;margin-left:auto;background:light-dark(#ffeab0,#4a3f14)}.bub small{display:block;font-size:13px;font-weight:700}.bub.now{outline:3px solid var(--c)}
+textarea.f{resize:vertical;font-size:16px}#cb>*{flex:none}.fix{background:var(--okbg);border-radius:16px;padding:10px 14px;margin:-8px 0 0 auto;max-width:86%;line-height:1.3}.mic.on{background:var(--sun);color:#1b1838;animation:hop 1s infinite}
+@media(max-height:640px){.pic{font-size:72px}}
+</style>
+<main id="app"><div class="in"><h1>Macaw</h1><p class="soft">Opening your trail…</p></div></main>
+<nav id="nav" hidden></nav><div id="mod"></div><div id="toast" role="status" hidden></div>
+<script>
+/* Speech input with the browser's own recogniser (Chrome, Edge, Safari); without it, players use the keyboard's microphone key */
+{ const R = window.SpeechRecognition || window.webkitSpeechRecognition; let rec, on = {};
+const mic = R && { onPartial: f => on.p = f, onFinal: f => on.f = f, onState: f => on.s = f, stop: async () => rec?.stop(),
+  start: () => new Promise((ok, no) => { rec = new R(); rec.lang = "en-IN"; rec.interimResults = true; rec.onstart = () => { on.s?.({ state: "listening" }); ok(); };
+    rec.onresult = e => { let live = ""; for (let i = e.resultIndex; i < e.results.length; i++) { const x = e.results[i]; x.isFinal ? on.f?.({ text: x[0].transcript }) : live += x[0].transcript; } if (live) on.p?.({ text: live }); };
+    rec.onerror = e => no({ code: /not-allowed|service|audio-capture/.test(e.error) ? "not_granted" : e.error }); rec.onend = () => on.s?.({ state: "idle" }); rec.start(); }) };
+window.claude = { use: async n => n === "dictation" ? mic || null : null }; }
+</script>
+<script>
+/* Course content. Each word row: picture | English | Spanish | French | Brazilian Portuguese | Hindi
+   Each sentence row: English | Spanish | French | Brazilian Portuguese | Hindi
+   Order matters: saved progress refers to words by position (unit x 10 + row). Add new units at the end. */
+const UNITS = [
+{ name:["First hellos","पहली मुलाक़ात"], words:`
+👋|hello|hola|bonjour|olá|नमस्ते
+🌙|good night|buenas noches|bonne nuit|boa noite|शुभ रात्रि
+🚪|goodbye|adiós|au revoir|tchau|अलविदा
+🙏|please|por favor|s'il vous plaît|por favor|कृपया
+💐|thank you|gracias|merci|obrigado|धन्यवाद
+✅|yes|sí|oui|sim|हाँ
+❌|no|no|non|não|नहीं
+😔|sorry|lo siento|désolé|desculpe|माफ़ कीजिए
+🤝|friend|el amigo|l'ami|o amigo|दोस्त
+🎉|welcome|bienvenido|bienvenue|bem-vindo|स्वागत है`, sents:`
+Hello, how are you?|Hola, ¿cómo estás?|Bonjour, comment vas-tu ?|Olá, como você está?|नमस्ते, आप कैसे हैं?
+I am fine, thank you.|Estoy bien, gracias.|Je vais bien, merci.|Estou bem, obrigado.|मैं ठीक हूँ, धन्यवाद।
+What is your name?|¿Cómo te llamas?|Comment tu t'appelles ?|Qual é o seu nome?|आपका नाम क्या है?
+My name is Ana.|Me llamo Ana.|Je m'appelle Ana.|Meu nome é Ana.|मेरा नाम आना है।
+Nice to meet you.|Encantado de conocerte.|Ravi de te rencontrer.|Prazer em conhecer você.|आपसे मिलकर ख़ुशी हुई।
+See you tomorrow, my friend.|Hasta mañana, mi amigo.|À demain, mon ami.|Até amanhã, meu amigo.|कल मिलते हैं, मेरे दोस्त।`, tips:{
+en:["","अंग्रेज़ी में ‘आप’, ‘तुम’ और ‘तू’ तीनों के लिए एक ही शब्द है: you. इज़्ज़त दिखाने के लिए please और sorry जैसे शब्द जोड़ें।"],
+es:["Spanish wraps questions in two marks: ¿ at the start and ? at the end. The letter h is always silent, so hola sounds like “ola”.","स्पेनिश में सवाल के दोनों ओर निशान लगते हैं: शुरू में ¿ और अंत में ?. h कभी नहीं बोला जाता, इसलिए hola को ‘ओला’ पढ़ें।"],
+fr:["Final consonants are usually silent: salut sounds like “sa-lü”. Use tu with friends and vous with strangers, elders or groups.","शब्द के आख़िर का व्यंजन अक्सर नहीं बोला जाता। दोस्तों के लिए tu, और अजनबियों या बड़ों के लिए vous कहें।"],
+pt:["A man says obrigado, a woman says obrigada. The mark in não means the sound goes through your nose.","पुरुष obrigado कहते हैं और महिलाएँ obrigada। não में ~ का मतलब है कि आवाज़ नाक से निकलेगी।"]}},
+{ name:["Who I am","मैं कौन हूँ"], words:`
+👨|the man|el hombre|l'homme|o homem|आदमी
+👩|the woman|la mujer|la femme|a mulher|औरत
+👦|the boy|el niño|le garçon|o menino|लड़का
+👧|the girl|la niña|la fille|a menina|लड़की
+🩺|the doctor|el médico|le médecin|o médico|डॉक्टर
+🎓|the student|el estudiante|l'étudiant|o estudante|छात्र
+🧑‍🏫|the teacher|el profesor|le professeur|o professor|शिक्षक
+😊|happy|feliz|heureux|feliz|ख़ुश
+😴|tired|cansado|fatigué|cansado|थका हुआ
+🌍|the world|el mundo|le monde|o mundo|दुनिया`, sents:`
+I am a student.|Soy estudiante.|Je suis étudiant.|Eu sou estudante.|मैं एक छात्र हूँ।
+She is a doctor.|Ella es médica.|Elle est médecin.|Ela é médica.|वह एक डॉक्टर है।
+We are friends.|Somos amigos.|Nous sommes amis.|Nós somos amigos.|हम दोस्त हैं।
+I am from India.|Soy de la India.|Je viens d'Inde.|Eu sou da Índia.|मैं भारत से हूँ।
+He is very tired today.|Él está muy cansado hoy.|Il est très fatigué aujourd'hui.|Ele está muito cansado hoje.|वह आज बहुत थका हुआ है।
+They are not happy.|Ellos no están felices.|Ils ne sont pas heureux.|Eles não estão felizes.|वे ख़ुश नहीं हैं।`, tips:{
+en:["","हर वाक्य में ‘होना’ क्रिया ज़रूरी है: I am, you are, he/she is, we are, they are. पेशे से पहले a या an लगाएँ: I am a doctor."],
+es:["Two verbs mean “to be”. Use ser (soy, es) for who you are, and estar (estoy, está) for how you feel or where you are.","‘होना’ के लिए दो क्रियाएँ हैं। पहचान के लिए ser (soy, es), और हाल या जगह के लिए estar (estoy, está)।"],
+fr:["Jobs take no article: je suis étudiant, not “un étudiant”. To say not, wrap the verb: ne … pas.","पेशे से पहले article नहीं लगता: je suis étudiant. ‘नहीं’ कहने के लिए क्रिया के दोनों ओर ne … pas लगाएँ।"],
+pt:["Use ser (sou, é) for identity and estar (estou, está) for moods and places. Just put não before the verb to say no.","पहचान के लिए ser (sou, é) और हाल या जगह के लिए estar (estou, está)। ‘नहीं’ के लिए क्रिया से पहले não लगाएँ।"]}},
+{ name:["Count to ten","दस तक गिनती"], words:`
+1️⃣|one|uno|un|um|एक
+2️⃣|two|dos|deux|dois|दो
+3️⃣|three|tres|trois|três|तीन
+4️⃣|four|cuatro|quatre|quatro|चार
+5️⃣|five|cinco|cinq|cinco|पाँच
+6️⃣|six|seis|six|seis|छह
+7️⃣|seven|siete|sept|sete|सात
+8️⃣|eight|ocho|huit|oito|आठ
+9️⃣|nine|nueve|neuf|nove|नौ
+🔟|ten|diez|dix|dez|दस`, sents:`
+I have two books.|Tengo dos libros.|J'ai deux livres.|Eu tenho dois livros.|मेरे पास दो किताबें हैं।
+How much does it cost?|¿Cuánto cuesta?|Combien ça coûte ?|Quanto custa?|इसकी क़ीमत कितनी है?
+It costs ten euros.|Cuesta diez euros.|Ça coûte dix euros.|Custa dez euros.|इसकी क़ीमत दस यूरो है।
+There are five people here.|Hay cinco personas aquí.|Il y a cinq personnes ici.|Há cinco pessoas aqui.|यहाँ पाँच लोग हैं।
+I want three tickets, please.|Quiero tres billetes, por favor.|Je veux trois billets, s'il vous plaît.|Eu quero três bilhetes, por favor.|मुझे तीन टिकट चाहिए, कृपया।
+The girl is eight years old.|La niña tiene ocho años.|La fille a huit ans.|A menina tem oito anos.|लड़की आठ साल की है।`, tips:{
+en:["","एक से ज़्यादा चीज़ों पर -s जोड़ें: one book, two books. उम्र बताने में am/is आता है: I am ten years old."],
+es:["You “have” years in Spanish: tengo ocho años. Add -s after a vowel and -es after a consonant to make plurals.","स्पेनिश में उम्र ‘होती’ नहीं, ‘रखी’ जाती है: tengo ocho años. बहुवचन के लिए -s या -es जोड़ें।"],
+fr:["You “have” your age: j'ai huit ans. The plural -s is written but not heard; listen for les or deux instead.","उम्र के लिए avoir (पास होना) आता है: j'ai huit ans. बहुवचन का -s लिखा जाता है, पर बोला नहीं जाता।"],
+pt:["You “have” your age: tenho oito anos. One and two change with gender: um/uma, dois/duas.","उम्र के लिए ter (पास होना) आता है: tenho oito anos. एक और दो लिंग के साथ बदलते हैं: um/uma, dois/duas."]}},
+{ name:["At the café","कैफ़े में"], words:`
+💧|water|el agua|l'eau|a água|पानी
+🍞|bread|el pan|le pain|o pão|रोटी
+☕|coffee|el café|le café|o café|कॉफ़ी
+🍵|tea|el té|le thé|o chá|चाय
+🥛|milk|la leche|le lait|o leite|दूध
+🍎|the apple|la manzana|la pomme|a maçã|सेब
+🍚|rice|el arroz|le riz|o arroz|चावल
+🧀|cheese|el queso|le fromage|o queijo|पनीर
+🥚|the egg|el huevo|l'œuf|o ovo|अंडा
+🧾|the bill|la cuenta|l'addition|a conta|बिल`, sents:`
+I would like a coffee, please.|Quisiera un café, por favor.|Je voudrais un café, s'il vous plaît.|Eu gostaria de um café, por favor.|मुझे एक कॉफ़ी चाहिए, कृपया।
+I drink tea without sugar.|Bebo té sin azúcar.|Je bois du thé sans sucre.|Eu bebo chá sem açúcar.|मैं बिना चीनी की चाय पीता हूँ।
+We eat bread and cheese.|Comemos pan y queso.|Nous mangeons du pain et du fromage.|Nós comemos pão e queijo.|हम रोटी और पनीर खाते हैं।
+I do not eat meat.|No como carne.|Je ne mange pas de viande.|Eu não como carne.|मैं मांस नहीं खाता।
+The food is delicious.|La comida está deliciosa.|La nourriture est délicieuse.|A comida está deliciosa.|खाना स्वादिष्ट है।
+The bill, please.|La cuenta, por favor.|L'addition, s'il vous plaît.|A conta, por favor.|बिल दीजिए, कृपया।`, tips:{
+en:["","पानी, चावल और चाय गिने नहीं जाते, इसलिए उनके साथ a नहीं लगता: I drink tea. विनम्रता के लिए I want की जगह I would like कहें।"],
+es:["Every noun is masculine (el) or feminine (la). El agua looks masculine but is feminine; it takes el only because of the sound.","हर संज्ञा पुल्लिंग (el) या स्त्रीलिंग (la) होती है। agua स्त्रीलिंग है, पर बोलने की सुविधा के लिए el लगता है।"],
+fr:["Say “some” with du, de la or de l': je bois du thé. After ne … pas, all of them become just de.","‘थोड़ा’ कहने के लिए du, de la या de l' लगाएँ: je bois du thé. ne … pas के बाद ये सब सिर्फ़ de बन जाते हैं।"],
+pt:["Nouns take o (masculine) or a (feminine). To talk about food in general, drop the article: eu bebo chá.","संज्ञा के साथ o (पुल्लिंग) या a (स्त्रीलिंग) लगता है। सामान्य बात में article हटा दें: eu bebo chá."]}},
+{ name:["Family","परिवार"], words:`
+👩‍🍼|the mother|la madre|la mère|a mãe|माँ
+👨‍🍼|the father|el padre|le père|o pai|पिता
+👫|the brother|el hermano|le frère|o irmão|भाई
+👭|the sister|la hermana|la sœur|a irmã|बहन
+👶|the baby|el bebé|le bébé|o bebê|शिशु
+👵|the grandmother|la abuela|la grand-mère|a avó|दादी
+👴|the grandfather|el abuelo|le grand-père|o avô|दादा
+🏠|the house|la casa|la maison|a casa|घर
+🐶|the dog|el perro|le chien|o cachorro|कुत्ता
+🐱|the cat|el gato|le chat|o gato|बिल्ली`, sents:`
+This is my family.|Esta es mi familia.|Voici ma famille.|Esta é a minha família.|यह मेरा परिवार है।
+My brother has a dog.|Mi hermano tiene un perro.|Mon frère a un chien.|Meu irmão tem um cachorro.|मेरे भाई के पास एक कुत्ता है।
+Do you have a sister?|¿Tienes una hermana?|Tu as une sœur ?|Você tem uma irmã?|क्या आपकी एक बहन है?
+My mother works at home.|Mi madre trabaja en casa.|Ma mère travaille à la maison.|Minha mãe trabalha em casa.|मेरी माँ घर पर काम करती हैं।
+Our house is small.|Nuestra casa es pequeña.|Notre maison est petite.|Nossa casa é pequena.|हमारा घर छोटा है।
+I love my grandmother.|Quiero a mi abuela.|J'aime ma grand-mère.|Eu amo a minha avó.|मैं अपनी दादी से प्यार करता हूँ।`, tips:{
+en:["","my, your, our कभी नहीं बदलते: my brother, my sister. he के साथ his और she के साथ her आता है। he, she, it के साथ क्रिया में -s लगता है: she works."],
+es:["Adjectives match the noun: casa pequeña, perro pequeño. When you love a person, add a: quiero a mi abuela.","विशेषण संज्ञा के साथ बदलता है: casa pequeña, perro pequeño. किसी व्यक्ति से प्यार हो तो a जोड़ें: quiero a mi abuela."],
+fr:["“My” matches the thing owned, not the owner: mon frère, ma sœur, mes parents.","‘मेरा’ चीज़ के लिंग से बदलता है, बोलने वाले से नहीं: mon frère, ma sœur, mes parents."],
+pt:["Listen to the last vowel: avó (open o) is grandmother, avô (closed o) is grandfather.","आख़िरी स्वर ध्यान से सुनें: avó (खुला ओ) दादी है और avô (बंद ओ) दादा।"]}},
+{ name:["Colours and things","रंग और चीज़ें"], words:`
+🔴|red|rojo|rouge|vermelho|लाल
+🔵|blue|azul|bleu|azul|नीला
+🟢|green|verde|vert|verde|हरा
+🟡|yellow|amarillo|jaune|amarelo|पीला
+⚫|black|negro|noir|preto|काला
+⚪|white|blanco|blanc|branco|सफ़ेद
+📖|the book|el libro|le livre|o livro|किताब
+📱|the phone|el teléfono|le téléphone|o telefone|फ़ोन
+👕|the shirt|la camisa|la chemise|a camisa|कमीज़
+🔑|the key|la llave|la clé|a chave|चाबी`, sents:`
+The car is red.|El coche es rojo.|La voiture est rouge.|O carro é vermelho.|गाड़ी लाल है।
+I have a white shirt.|Tengo una camisa blanca.|J'ai une chemise blanche.|Eu tenho uma camisa branca.|मेरे पास एक सफ़ेद कमीज़ है।
+Where is my phone?|¿Dónde está mi teléfono?|Où est mon téléphone ?|Onde está o meu telefone?|मेरा फ़ोन कहाँ है?
+The keys are on the table.|Las llaves están en la mesa.|Les clés sont sur la table.|As chaves estão na mesa.|चाबियाँ मेज़ पर हैं।
+I like the blue book.|Me gusta el libro azul.|J'aime le livre bleu.|Eu gosto do livro azul.|मुझे नीली किताब पसंद है।
+What colour is your house?|¿De qué color es tu casa?|De quelle couleur est ta maison ?|De que cor é a sua casa?|आपके घर का रंग क्या है?`, tips:{
+en:["","रंग संज्ञा से पहले आता है और कभी नहीं बदलता: a red car, red cars. किसी ख़ास चीज़ के लिए the, किसी भी एक के लिए a कहें।"],
+es:["Colours come after the noun: el libro azul. Me gusta literally means “it pleases me”; use gustan for several things.","रंग संज्ञा के बाद आता है: el libro azul. me gusta का मतलब है ‘मुझे पसंद है’; कई चीज़ों के लिए gustan."],
+fr:["Colours follow the noun and agree with it: un livre blanc, une chemise blanche.","रंग संज्ञा के बाद आता है और उसके साथ बदलता है: un livre blanc, une chemise blanche."],
+pt:["Small words merge: em + a = na, de + o = do. That is why you like “of” things: gosto do livro.","छोटे शब्द जुड़ जाते हैं: em + a = na, de + o = do. इसलिए ‘पसंद है’ के बाद de आता है: gosto do livro."]}},
+{ name:["My day","मेरा दिन"], words:`
+🍽️|to eat|comer|manger|comer|खाना
+🥤|to drink|beber|boire|beber|पीना
+🛌|to sleep|dormir|dormir|dormir|सोना
+💼|to work|trabajar|travailler|trabalhar|काम करना
+📚|to read|leer|lire|ler|पढ़ना
+✍️|to write|escribir|écrire|escrever|लिखना
+🗣️|to speak|hablar|parler|falar|बोलना
+🏃|to run|correr|courir|correr|दौड़ना
+🎵|to sing|cantar|chanter|cantar|गाना
+💃|to dance|bailar|danser|dançar|नाचना`, sents:`
+I speak a little English.|Hablo un poco de inglés.|Je parle un peu anglais.|Eu falo um pouco de inglês.|मैं थोड़ी अंग्रेज़ी बोलता हूँ।
+She reads every night.|Ella lee todas las noches.|Elle lit tous les soirs.|Ela lê todas as noites.|वह हर रात पढ़ती है।
+We work in the morning.|Trabajamos por la mañana.|Nous travaillons le matin.|Nós trabalhamos de manhã.|हम सुबह काम करते हैं।
+Do you want to dance?|¿Quieres bailar?|Tu veux danser ?|Você quer dançar?|क्या आप नाचना चाहते हैं?
+I cannot sleep.|No puedo dormir.|Je ne peux pas dormir.|Eu não consigo dormir.|मैं सो नहीं पा रहा हूँ।
+He writes a letter.|Él escribe una carta.|Il écrit une lettre.|Ele escreve uma carta.|वह एक चिट्ठी लिखता है।`, tips:{
+en:["","he, she, it के साथ क्रिया में -s लगता है: he writes. सवाल और ‘नहीं’ के लिए do/does लाएँ: Do you sing? She does not sing."],
+es:["Verb endings tell you who acts, so pronouns are optional: hablo = I speak, hablas = you speak, habla = he or she speaks.","क्रिया का अंत बताता है कि कौन काम कर रहा है: hablo = मैं बोलता हूँ, hablas = तुम, habla = वह। इसलिए ‘मैं’ कहना ज़रूरी नहीं।"],
+fr:["For -er verbs, je parle, tu parles and ils parlent all sound the same. So always say the pronoun.","-er वाली क्रियाओं में je parle, tu parles, ils parlent एक जैसे सुनाई देते हैं। इसलिए सर्वनाम हमेशा बोलें।"],
+pt:["Brazilians use você for “you”, with the same verb form as he and she: você fala, ela fala.","ब्राज़ील में ‘आप’ के लिए você आता है, और क्रिया वही रहती है जो ‘वह’ के साथ: você fala, ela fala."]}},
+{ name:["Getting around","रास्ता और सफ़र"], words:`
+🚉|the station|la estación|la gare|a estação|स्टेशन
+✈️|the airport|el aeropuerto|l'aéroport|o aeroporto|हवाई अड्डा
+🚌|the bus|el autobús|le bus|o ônibus|बस
+🚆|the train|el tren|le train|o trem|रेलगाड़ी
+🏨|the hotel|el hotel|l'hôtel|o hotel|होटल
+🏖️|the beach|la playa|la plage|a praia|समुद्र तट
+🗺️|the map|el mapa|la carte|o mapa|नक़्शा
+⬅️|left|la izquierda|la gauche|a esquerda|बायाँ
+➡️|right|la derecha|la droite|a direita|दायाँ
+🧳|the suitcase|la maleta|la valise|a mala|सूटकेस`, sents:`
+Where is the station?|¿Dónde está la estación?|Où est la gare ?|Onde fica a estação?|स्टेशन कहाँ है?
+Turn left at the corner.|Gira a la izquierda en la esquina.|Tournez à gauche au coin.|Vire à esquerda na esquina.|कोने पर बाएँ मुड़िए।
+I am going to the airport.|Voy al aeropuerto.|Je vais à l'aéroport.|Eu vou ao aeroporto.|मैं हवाई अड्डे जा रहा हूँ।
+The train leaves at nine.|El tren sale a las nueve.|Le train part à neuf heures.|O trem sai às nove.|रेलगाड़ी नौ बजे छूटती है।
+I am lost, can you help me?|Estoy perdido, ¿puedes ayudarme?|Je suis perdu, tu peux m'aider ?|Estou perdido, você pode me ajudar?|मैं रास्ता भटक गया हूँ, क्या आप मेरी मदद कर सकते हैं?
+The beach is near the hotel.|La playa está cerca del hotel.|La plage est près de l'hôtel.|A praia fica perto do hotel.|समुद्र तट होटल के पास है।`, tips:{
+en:["","दिशा के लिए to, जगह के लिए at या in: I go to the airport, I am at the station. right का मतलब ‘सही’ भी होता है।"],
+es:["a + el becomes al, and de + el becomes del: voy al aeropuerto, cerca del hotel.","a + el मिलकर al और de + el मिलकर del बनता है: voy al aeropuerto, cerca del hotel."],
+fr:["à + le becomes au, and de + le becomes du. Before a vowel, nothing merges: à l'aéroport.","à + le मिलकर au और de + le मिलकर du बनता है। स्वर से पहले ऐसा नहीं होता: à l'aéroport."],
+pt:["For places that do not move, Brazilians like fica: onde fica a estação? In Portugal a bus is autocarro and a train is comboio.","जो जगह अपनी जगह से नहीं हिलती, उसके लिए fica कहें: onde fica a estação? पुर्तगाल में बस autocarro और रेल comboio है।"]}},
+{ name:["Days and time","दिन और समय"], words:`
+🟦|Monday|el lunes|lundi|a segunda-feira|सोमवार
+🟩|Friday|el viernes|vendredi|a sexta-feira|शुक्रवार
+🟨|Sunday|el domingo|dimanche|o domingo|रविवार
+📅|today|hoy|aujourd'hui|hoje|आज
+⏭️|tomorrow|mañana|demain|amanhã|आने वाला कल
+⏮️|yesterday|ayer|hier|ontem|बीता हुआ कल
+🕐|the hour|la hora|l'heure|a hora|घंटा
+🗓️|the week|la semana|la semaine|a semana|सप्ताह
+🎂|the year|el año|l'année|o ano|साल
+⏳|now|ahora|maintenant|agora|अभी`, sents:`
+What time is it?|¿Qué hora es?|Quelle heure est-il ?|Que horas são?|कितने बजे हैं?
+It is three o'clock.|Son las tres.|Il est trois heures.|São três horas.|तीन बजे हैं।
+Today is Monday.|Hoy es lunes.|Aujourd'hui, c'est lundi.|Hoje é segunda-feira.|आज सोमवार है।
+I do not work on Sunday.|No trabajo el domingo.|Je ne travaille pas le dimanche.|Eu não trabalho no domingo.|मैं रविवार को काम नहीं करता।
+We have a meeting tomorrow.|Tenemos una reunión mañana.|Nous avons une réunion demain.|Nós temos uma reunião amanhã.|कल हमारी एक बैठक है।
+I am studying now.|Estoy estudiando ahora.|J'étudie maintenant.|Estou estudando agora.|मैं अभी पढ़ रहा हूँ।`, tips:{
+en:["","हिंदी का ‘कल’ अंग्रेज़ी में दो शब्द है: yesterday (बीता हुआ) और tomorrow (आने वाला)। दिनों के साथ on, समय के साथ at: on Monday at three."],
+es:["Days are not capitalised. Mañana means both “tomorrow” and “morning”: mañana por la mañana is tomorrow morning.","दिनों के नाम छोटे अक्षर से शुरू होते हैं। mañana का मतलब ‘आने वाला कल’ भी है और ‘सुबह’ भी।"],
+fr:["Le dimanche means every Sunday; dimanche alone means this Sunday. Telling the time always needs heures.","le dimanche यानी हर रविवार; सिर्फ़ dimanche यानी यही रविवार। समय बताते हुए heures ज़रूर कहें।"],
+pt:["Weekdays are numbered: segunda (second) is Monday, sexta (sixth) is Friday. In speech, drop -feira.","दिनों के नाम गिनती से बने हैं: segunda (दूसरा) सोमवार, sexta (छठा) शुक्रवार। बोलचाल में -feira छोड़ देते हैं।"]}},
+{ name:["Body and health","शरीर और सेहत"], words:`
+🧠|the head|la cabeza|la tête|a cabeça|सिर
+👁️|the eye|el ojo|l'œil|o olho|आँख
+👂|the ear|la oreja|l'oreille|a orelha|कान
+👄|the mouth|la boca|la bouche|a boca|मुँह
+✋|the hand|la mano|la main|a mão|हाथ
+🦶|the foot|el pie|le pied|o pé|पैर
+❤️|the heart|el corazón|le cœur|o coração|दिल
+🏥|the hospital|el hospital|l'hôpital|o hospital|अस्पताल
+💊|the medicine|la medicina|le médicament|o remédio|दवा
+🤒|sick|enfermo|malade|doente|बीमार`, sents:`
+My head hurts.|Me duele la cabeza.|J'ai mal à la tête.|Minha cabeça dói.|मेरे सिर में दर्द है।
+I need a doctor.|Necesito un médico.|J'ai besoin d'un médecin.|Eu preciso de um médico.|मुझे डॉक्टर की ज़रूरत है।
+The child is sick.|El niño está enfermo.|L'enfant est malade.|A criança está doente.|बच्चा बीमार है।
+Where is the hospital?|¿Dónde está el hospital?|Où est l'hôpital ?|Onde fica o hospital?|अस्पताल कहाँ है?
+Take this medicine after dinner.|Toma esta medicina después de la cena.|Prends ce médicament après le dîner.|Tome este remédio depois do jantar.|यह दवा रात के खाने के बाद लीजिए।
+Wash your hands.|Lávate las manos.|Lave-toi les mains.|Lave as mãos.|अपने हाथ धोइए।`, tips:{
+en:["","दर्द बताने के लिए अंग का नाम पहले और फिर hurts कहें: My head hurts. foot का बहुवचन feet है, foots नहीं।"],
+es:["Pain works like gustar: me duele la cabeza, “the head hurts me”. Mano ends in -o but is feminine: la mano.","दर्द के लिए me duele कहें: me duele la cabeza. mano के अंत में -o है, फिर भी वह स्त्रीलिंग है: la mano."],
+fr:["Pain is “to have bad at”: j'ai mal à la tête. One eye is un œil, but two are deux yeux.","दर्द के लिए avoir mal à कहें: j'ai mal à la tête. एक आँख un œil है, पर दो आँखें deux yeux."],
+pt:["Body parts usually skip “my”: lave as mãos. The verb precisar needs de: preciso de um médico.","शरीर के अंगों के साथ ‘अपने’ नहीं कहते: lave as mãos. precisar के बाद de आता है: preciso de um médico."]}},
+{ name:["Yesterday's story","कल की कहानी"], words:`
+🌳|the tree|el árbol|l'arbre|a árvore|पेड़
+🌊|the sea|el mar|la mer|o mar|समुद्र
+🌧️|the rain|la lluvia|la pluie|a chuva|बारिश
+☀️|the sun|el sol|le soleil|o sol|सूरज
+🐘|the elephant|el elefante|l'éléphant|o elefante|हाथी
+🎬|the film|la película|le film|o filme|फ़िल्म
+🏙️|the city|la ciudad|la ville|a cidade|शहर
+🎁|the gift|el regalo|le cadeau|o presente|उपहार
+💌|the letter|la carta|la lettre|a carta|चिट्ठी
+⛰️|the mountain|la montaña|la montagne|a montanha|पहाड़`, sents:`
+Yesterday I saw an elephant.|Ayer vi un elefante.|Hier, j'ai vu un éléphant.|Ontem eu vi um elefante.|कल मैंने एक हाथी देखा।
+We ate at a restaurant.|Comimos en un restaurante.|Nous avons mangé au restaurant.|Nós comemos em um restaurante.|हमने एक रेस्तराँ में खाना खाया।
+She bought a gift.|Ella compró un regalo.|Elle a acheté un cadeau.|Ela comprou um presente.|उसने एक उपहार ख़रीदा।
+It rained all day.|Llovió todo el día.|Il a plu toute la journée.|Choveu o dia todo.|पूरे दिन बारिश हुई।
+Did you like the film?|¿Te gustó la película?|Tu as aimé le film ?|Você gostou do filme?|क्या आपको फ़िल्म पसंद आई?
+I did not sleep well.|No dormí bien.|Je n'ai pas bien dormi.|Eu não dormi bem.|मैं ठीक से नहीं सोया।`, tips:{
+en:["","बीते समय के लिए ज़्यादातर क्रियाओं में -ed लगता है: rained. कुछ बदल जाती हैं: see–saw, eat–ate, buy–bought. सवाल में did आए तो क्रिया मूल रूप में रहती है।"],
+es:["Finished actions use the preterite. Watch the accent: compro is “I buy”, compró is “she bought”.","पूरे हो चुके काम के लिए preterite आता है। निशान पर ध्यान दें: compro = मैं ख़रीदता हूँ, compró = उसने ख़रीदा।"],
+fr:["Spoken past = avoir + past participle: j'ai vu, elle a acheté. Put ne … pas around avoir: je n'ai pas dormi.","बोलचाल का भूतकाल = avoir + participle: j'ai vu, elle a acheté. ne … pas को avoir के दोनों ओर लगाएँ।"],
+pt:["For “we”, present and past can look the same: nós comemos is both “we eat” and “we ate”. Words like ontem tell you which.","‘हम’ के साथ वर्तमान और भूतकाल एक जैसे दिख सकते हैं: nós comemos. ontem जैसे शब्द से समय पता चलता है।"]}},
+{ name:["Dreams and plans","सपने और योजनाएँ"], words:`
+🛫|to travel|viajar|voyager|viajar|यात्रा करना
+🧠|to learn|aprender|apprendre|aprender|सीखना
+🛒|to buy|comprar|acheter|comprar|ख़रीदना
+🆘|to help|ayudar|aider|ajudar|मदद करना
+🏡|to live|vivir|vivre|viver|जीना
+👀|to see|ver|voir|ver|देखना
+💭|the dream|el sueño|le rêve|o sonho|सपना
+💰|money|el dinero|l'argent|o dinheiro|पैसा
+🧩|easy|fácil|facile|fácil|आसान
+🧗|difficult|difícil|difficile|difícil|मुश्किल`, sents:`
+I am going to travel next year.|Voy a viajar el próximo año.|Je vais voyager l'année prochaine.|Eu vou viajar no próximo ano.|मैं अगले साल यात्रा करने वाला हूँ।
+I want to learn a new language.|Quiero aprender un idioma nuevo.|Je veux apprendre une nouvelle langue.|Eu quero aprender uma nova língua.|मैं एक नई भाषा सीखना चाहता हूँ।
+We will see each other soon.|Nos veremos pronto.|Nous nous verrons bientôt.|Nós nos veremos em breve.|हम जल्द ही मिलेंगे।
+It is difficult but possible.|Es difícil pero posible.|C'est difficile mais possible.|É difícil, mas possível.|यह मुश्किल है लेकिन मुमकिन है।
+If I have time, I will help you.|Si tengo tiempo, te ayudaré.|Si j'ai le temps, je t'aiderai.|Se eu tiver tempo, vou ajudar você.|अगर मेरे पास समय होगा, तो मैं आपकी मदद करूँगा।
+My dream is to live near the sea.|Mi sueño es vivir cerca del mar.|Mon rêve est de vivre près de la mer.|Meu sonho é viver perto do mar.|मेरा सपना समुद्र के पास रहना है।`, tips:{
+en:["","पक्की योजना के लिए going to, वादे या फ़ैसले के लिए will कहें। if वाले हिस्से में will नहीं आता: If I have time, I will help."],
+es:["The easy future: ir a + verb. Voy a viajar, vas a viajar, va a viajar.","आसान भविष्यकाल: ir a + क्रिया। voy a viajar, vas a viajar, va a viajar."],
+fr:["The easy future: aller + verb. Je vais voyager, tu vas voyager, elle va voyager.","आसान भविष्यकाल: aller + क्रिया। je vais voyager, tu vas voyager, elle va voyager."],
+pt:["The easy future: ir + verb, with nothing between. Vou viajar, vai viajar, vamos viajar.","आसान भविष्यकाल: ir + क्रिया, बीच में कुछ नहीं। vou viajar, vai viajar, vamos viajar."]}}
+];
+const LANGS = {
+  en:{n:"English", own:"English", code:"en-US", hi:"Hello", col:"#d7263d", keys:""},
+  es:{n:"Spanish", own:"Español", code:"es-ES", hi:"Hola", col:"#cf4218", keys:"áéíóúüñ"},
+  fr:{n:"French", own:"Français", code:"fr-FR", hi:"Bonjour", col:"#2350d8", keys:"àâçéèêëîïôœùû"},
+  pt:{n:"Portuguese", own:"Português", code:"pt-BR", hi:"Olá", col:"#00856f", keys:"áâãàçéêíóôõú"}
+};
+/* W[id] and S[id]: one object per word or sentence, keyed by language */
+const W = [], S = [];
+UNITS.forEach((u, k) => {
+  u.words.trim().split("\n").forEach(r => { const [pic, en, es, fr, pt, hi] = r.split("|"); W.push({ id: W.length, u: k, pic, en, es, fr, pt, hi }); });
+  u.sents.trim().split("\n").forEach(r => { const [en, es, fr, pt, hi] = r.split("|"); S.push({ id: S.length, u: k, en, es, fr, pt, hi }); });
+});
+/* Lesson wording: [English, Hindi] */
+const TX = {
+  learn:["Learn","सीखें"], play:["Play","खेलें"], words:["Words","शब्द"], ranks:["Ranks","रैंक"], me:["Me","मैं"],
+  newword:["New word","नया शब्द"], pickmean:["What does this mean?","इसका मतलब क्या है?"], pickword:["Choose the translation","सही अनुवाद चुनें"],
+  hear:["What did you hear?","आपने क्या सुना?"], match:["Match the pairs","जोड़ियाँ मिलाएँ"], type:["Type the translation","अनुवाद लिखें"],
+  build:["Build the sentence","वाक्य बनाएँ"], hbuild:["Tap what you hear","जो सुनें, वही चुनें"], gap:["Fill the gap","ख़ाली जगह भरें"],
+  check:["Check","जाँचें"], next:["Continue","आगे बढ़ें"], got:["Got it","समझ गया"], start:["Start lesson","पाठ शुरू करें"],
+  nolisten:["I can't listen now","अभी सुन नहीं सकते"], right:["Right!","सही!"], wrong:["The answer is","सही जवाब"],
+  accent:["Watch the accents","मात्रा-चिह्नों पर ध्यान दें"], quit:["Leave lesson","पाठ छोड़ें"], stay:["Keep going","जारी रखें"],
+  lost:["Leave now? This lesson won't be saved.","अभी छोड़ें? यह पाठ सेव नहीं होगा।"], again:["Try again","फिर से करें"], done:["Done","हो गया"],
+  retry:["Let's fix this one","इसे फिर से करते हैं"], tip:["Tip","सुझाव"]
+};
+if (typeof module !== "undefined") module.exports = { UNITS, LANGS, W, S, TX };
+</script>
+<script>
+/* The longer English course: units 13-30, extra spoken sentences for units 1-12, listening stories and talk scenes.
+   Progress refers to words, sentences and stories by position, so add new rows at the end of a file section only. */
+const EN_MORE = [
+{ lv:1, name:["Small talk","हल्की-फुल्की बातचीत"], words:`
+🌤️|weather|मौसम|how hot, cold, wet or dry it is outside
+🏖️|weekend|सप्ताहांत|Saturday and Sunday
+🎨|hobby|शौक़|something you do for fun in your free time
+🏘️|neighbour|पड़ोसी|a person who lives near you
+👪|relative|रिश्तेदार|a member of your family
+😄|funny|मज़ेदार|making you laugh
+🥱|boring|उबाऊ|not interesting at all
+🤔|really|सच में|a word that shows surprise or means very
+🔁|usually|आमतौर पर|on most days, most of the time
+📆|recently|हाल ही में|not long ago`, sents:`
+How's it going?|कैसा चल रहा है?
+What do you do for a living?|आप क्या काम करते हैं?
+I usually stay home on weekends.|मैं आमतौर पर सप्ताहांत में घर पर रहता हूँ।
+What do you like to do in your free time?|ख़ाली समय में आपको क्या करना पसंद है?
+The weather is lovely today, isn't it?|आज मौसम बहुत अच्छा है, है ना?
+I've recently started learning English.|मैंने हाल ही में अंग्रेज़ी सीखना शुरू किया है।
+Really? That sounds interesting.|सच में? यह तो दिलचस्प लगता है।
+How long have you lived here?|आप यहाँ कब से रह रहे हैं?
+It was nice talking to you.|आपसे बात करके अच्छा लगा।
+Let's catch up again soon.|जल्द ही फिर मिलते हैं।`, tip:"बातचीत चलती रहे, इसके लिए जवाब के बाद एक सवाल पूछें: I like cricket. What about you? सामने वाले की बात पर Really? या That sounds nice कहना बहुत स्वाभाविक लगता है।" },
+{ lv:1, name:["Shopping","ख़रीदारी"], words:`
+🏷️|price|क़ीमत|the money you must pay for something
+💸|expensive|महँगा|costing a lot of money
+🪙|cheap|सस्ता|costing little money
+📉|discount|छूट|money taken off the usual price
+📏|size|नाप|how big or small something is
+🧾|receipt|रसीद|the paper that shows what you paid
+↩️|refund|पैसे की वापसी|money you get back when you return something
+🛍️|customer|ग्राहक|a person who buys from a shop
+💳|to pay|भुगतान करना|to give money for something
+👖|to try on|पहनकर देखना|to put on clothes to see if they fit`, sents:`
+Do you have this in a smaller size?|क्या यह छोटे नाप में है?
+Can I try this on?|क्या मैं इसे पहनकर देख सकता हूँ?
+It's a bit too expensive for me.|यह मेरे लिए थोड़ा ज़्यादा महँगा है।
+Is there any discount on this?|क्या इस पर कोई छूट है?
+I'm just looking, thanks.|मैं बस देख रहा हूँ, धन्यवाद।
+Can I pay by card?|क्या मैं कार्ड से भुगतान कर सकता हूँ?
+I'd like to return this shirt.|मैं यह कमीज़ लौटाना चाहता हूँ।
+Which one do you think looks better?|आपके हिसाब से कौन-सा ज़्यादा अच्छा लगता है?
+I'll take it.|मैं इसे ले लूँगा।
+Could I have the receipt, please?|क्या मुझे रसीद मिल सकती है?`, tip:"too का मतलब ‘ज़रूरत से ज़्यादा’ है और very का ‘बहुत’। too expensive यानी इतना महँगा कि ख़रीद नहीं सकते। ख़रीदने का फ़ैसला होते ही I'll take it कहें।" },
+{ lv:1, name:["On the phone","फ़ोन पर"], words:`
+📞|to call back|वापस फ़ोन करना|to phone someone who phoned you
+💬|message|संदेश|words you send or leave for someone
+📶|signal|सिग्नल|what a phone needs to make a call
+✋|to hold on|रुकना|to wait for a short time
+🔇|to hang up|फ़ोन रखना|to end a phone call
+🗓️|appointment|मिलने का तय समय|a fixed time to meet a doctor or an official
+🔊|louder|ज़्यादा ज़ोर से|with more sound
+🐢|slowly|धीरे-धीरे|not fast
+🔂|to repeat|दोहराना|to say or do again
+🆓|available|उपलब्ध|free to talk or ready to use`, sents:`
+Hello, may I speak to Maya?|नमस्ते, क्या मैं माया से बात कर सकता हूँ?
+Who's calling, please?|कृपया बताइए, कौन बोल रहा है?
+Could you speak a little more slowly?|क्या आप थोड़ा और धीरे बोल सकते हैं?
+Sorry, I didn't catch that.|माफ़ कीजिए, मैं समझ नहीं पाया।
+Can I leave a message?|क्या मैं एक संदेश छोड़ सकता हूँ?
+I'll call you back in ten minutes.|मैं आपको दस मिनट में वापस फ़ोन करूँगा।
+Hold on a second, please.|कृपया एक सेकंड रुकिए।
+The line is breaking up.|आवाज़ कट रही है।
+I'm calling about my appointment.|मैं अपने अपॉइंटमेंट के बारे में फ़ोन कर रहा हूँ।
+Thanks for calling. Bye for now.|फ़ोन करने के लिए धन्यवाद। अभी के लिए अलविदा।`, tip:"न समझ आए तो सिर्फ़ What? न कहें। Sorry, I didn't catch that या Could you say that again? ज़्यादा विनम्र है। फ़ोन पर अपना नाम This is Ravi कहकर बताएँ, I am Ravi नहीं।" },
+{ lv:1, name:["Eating out","बाहर खाना"], words:`
+📋|menu|मेन्यू|the list of food in a restaurant
+🌶️|spicy|तीखा|having a hot, strong taste
+🍰|dessert|मीठा|sweet food after a meal
+🪑|to book a table|मेज़ बुक करना|to reserve a place in a restaurant
+👨‍🍳|to order|ऑर्डर देना|to ask for food in a restaurant
+🥗|starter|शुरुआती व्यंजन|a small dish before the main meal
+😋|tasty|स्वादिष्ट|having a very good taste
+🌱|vegetarian|शाकाहारी|with no meat or fish
+🫃|to be full|पेट भर जाना|to have eaten enough
+🪙|tip|बख़्शीश|extra money you give a waiter`, sents:`
+I'd like to book a table for four.|मैं चार लोगों के लिए मेज़ बुक करना चाहता हूँ।
+Are you ready to order?|क्या आप ऑर्डर देने के लिए तैयार हैं?
+What do you recommend?|आप क्या सुझाव देंगे?
+I'll have the vegetable soup, please.|मुझे सब्ज़ियों का सूप चाहिए, कृपया।
+Is this dish very spicy?|क्या यह व्यंजन बहुत तीखा है?
+Excuse me, this isn't what I ordered.|माफ़ कीजिए, मैंने यह ऑर्डर नहीं किया था।
+Could we have some more water, please?|क्या हमें थोड़ा और पानी मिल सकता है?
+Everything was delicious, thank you.|सब कुछ स्वादिष्ट था, धन्यवाद।
+I'm full, I couldn't eat another bite.|मेरा पेट भर गया है, मैं एक निवाला भी नहीं खा सकता।
+Shall we split the bill?|क्या हम बिल बाँट लें?`, tip:"ऑर्डर देते समय I want की जगह I'll have या I'd like कहें। Give me water अंग्रेज़ी में रूखा लगता है; Could I have some water, please? कहें।" },
+{ lv:1, name:["At home","घर के काम"], words:`
+⏰|to wake up|जागना|to stop sleeping
+🧹|to clean|साफ़ करना|to remove dirt
+🍳|to cook|पकाना|to make food with heat
+🧺|laundry|कपड़ों की धुलाई|clothes that need washing
+🛋️|furniture|फ़र्नीचर|tables, chairs, beds and so on
+🔧|to fix|ठीक करना|to repair something broken
+💡|to turn on|चालू करना|to make a light or machine start
+📴|to turn off|बंद करना|to make a light or machine stop
+🗑️|rubbish|कूड़ा|things you throw away
+🧑‍🤝‍🧑|to share|साझा करना|to use or have something together`, sents:`
+I wake up at six every morning.|मैं हर सुबह छह बजे जागता हूँ।
+Whose turn is it to cook?|खाना पकाने की बारी किसकी है?
+Can you turn off the lights?|क्या आप बत्तियाँ बंद कर सकते हैं?
+I'm doing the laundry right now.|मैं अभी कपड़े धो रहा हूँ।
+The tap isn't working properly.|नल ठीक से काम नहीं कर रहा है।
+We share the housework.|हम घर का काम मिलकर करते हैं।
+Don't forget to take out the rubbish.|कूड़ा बाहर ले जाना मत भूलना।
+I have to clean the kitchen first.|मुझे पहले रसोई साफ़ करनी है।
+Make yourself at home.|इसे अपना ही घर समझिए।
+I'm almost done.|मेरा काम लगभग हो गया है।`, tip:"रोज़ की आदत के लिए I cook, और जो अभी हो रहा है उसके लिए I am cooking. ‘बत्ती खोलो’ के लिए open the light नहीं, turn on the light कहते हैं।" },
+{ lv:1, name:["Feelings","भावनाएँ"], words:`
+😟|worried|चिंतित|thinking that something bad may happen
+😡|angry|ग़ुस्सा|feeling very unhappy with someone
+🤩|excited|उत्साहित|very happy about something coming soon
+😰|nervous|घबराया हुआ|a little afraid before something important
+🥲|proud|गर्वित|pleased with what you or others have done
+😞|disappointed|निराश|sad because something was not as good as you hoped
+😲|surprised|हैरान|feeling that you did not expect it
+😌|relaxed|निश्चिंत|calm and not worried
+🫂|to miss|याद आना|to feel sad because someone is not there
+🤗|to cheer up|ख़ुश हो जाना|to start to feel happier`, sents:`
+You look worried. What's wrong?|आप चिंतित लग रहे हैं। क्या हुआ?
+I'm a little nervous about tomorrow.|मैं कल को लेकर थोड़ा घबराया हुआ हूँ।
+I'm really excited about the trip.|मैं यात्रा को लेकर सच में उत्साहित हूँ।
+I miss my family a lot.|मुझे अपने परिवार की बहुत याद आती है।
+Don't worry, everything will be fine.|चिंता मत करो, सब ठीक हो जाएगा।
+I'm so proud of you.|मुझे तुम पर बहुत गर्व है।
+Sorry to hear that.|यह सुनकर दुख हुआ।
+That makes me feel better.|इससे मुझे अच्छा महसूस होता है।
+What's on your mind?|आप क्या सोच रहे हैं?
+Cheer up, it's not your fault.|ख़ुश हो जाओ, यह तुम्हारी ग़लती नहीं है।`, tip:"-ed भावना के लिए है और -ing कारण के लिए: I am bored (मैं ऊब गया हूँ), The film is boring (फ़िल्म उबाऊ है)। I am boring का मतलब होगा ‘मैं उबाऊ इंसान हूँ’!" },
+{ lv:2, name:["At work","काम पर"], words:`
+👥|colleague|सहकर्मी|a person you work with
+⏳|deadline|आख़िरी समय-सीमा|the last time by which work must be finished
+📊|report|रिपोर्ट|a document that gives facts about something
+🤝|meeting|बैठक|when people come together to discuss work
+💼|experience|अनुभव|knowledge you get by doing a job
+🏖️|day off|छुट्टी का दिन|a day when you do not work
+📈|to improve|सुधारना|to make or become better
+📤|to submit|जमा करना|to give work to the person who asked for it
+🧑‍💼|to be in charge|ज़िम्मेदार होना|to be the person who controls something
+🕔|on time|समय पर|not late`, sents:`
+Could you send me the report by Friday?|क्या आप मुझे शुक्रवार तक रिपोर्ट भेज सकते हैं?
+I'm running a few minutes late.|मुझे पहुँचने में कुछ मिनट की देरी हो रही है।
+I'm working on it at the moment.|मैं इस समय इसी पर काम कर रहा हूँ।
+Who is in charge of this project?|इस परियोजना का ज़िम्मेदार कौन है?
+Can I take a day off next Monday?|क्या मैं अगले सोमवार को छुट्टी ले सकता हूँ?
+Let me check and get back to you.|मैं देखकर आपको बताता हूँ।
+Do you need a hand with that?|क्या आपको इसमें मदद चाहिए?
+We need to finish this before the deadline.|हमें इसे समय-सीमा से पहले पूरा करना है।
+I've just sent you an email.|मैंने अभी-अभी आपको एक ईमेल भेजा है।
+Could we move the meeting to Thursday?|क्या हम बैठक गुरुवार को कर सकते हैं?`, tip:"by Friday यानी शुक्रवार तक कभी भी; until Friday यानी शुक्रवार तक लगातार। Do the needful और revert back की जगह Please take care of this और reply कहें।" },
+{ lv:2, name:["Telling a story","क़िस्सा सुनाना"], words:`
+▶️|suddenly|अचानक|quickly, when nobody expected it
+⏭️|then|फिर|after that
+🏁|finally|आख़िरकार|after a long time, at the end
+🔀|while|जब उसी दौरान|during the time that something happens
+😮|to realise|एहसास होना|to understand something you did not know before
+🏃|to rush|जल्दी में भागना|to go or do something very quickly
+🕳️|to fall|गिरना|to go down to the ground
+🫣|to hide|छिपना|to go where nobody can see you
+🔍|to look for|ढूँढना|to try to find
+🍀|luckily|क़िस्मत से|by good chance`, sents:`
+You won't believe what happened to me.|मेरे साथ जो हुआ, आप यक़ीन नहीं करेंगे।
+I was walking home when it started to rain.|मैं पैदल घर जा रहा था, तभी बारिश शुरू हो गई।
+Suddenly, I heard a loud noise.|अचानक मैंने एक तेज़ आवाज़ सुनी।
+Then I realised my wallet was missing.|फिर मुझे एहसास हुआ कि मेरा बटुआ ग़ायब था।
+While I was looking for it, a stranger helped me.|जब मैं उसे ढूँढ रहा था, एक अजनबी ने मेरी मदद की।
+In the end, everything turned out fine.|आख़िर में सब ठीक हो गया।
+I had never seen anything like that before.|मैंने पहले कभी ऐसा कुछ नहीं देखा था।
+So what did you do next?|तो फिर आपने क्या किया?
+Luckily, nobody was hurt.|क़िस्मत से किसी को चोट नहीं लगी।
+It was the best day of my life.|वह मेरी ज़िंदगी का सबसे अच्छा दिन था।`, tip:"कहानी का माहौल was/were + -ing से बनाएँ और घटना past simple से: I was sleeping when the phone rang. जो उससे भी पहले हुआ, उसके लिए had: The train had left." },
+{ lv:2, name:["Health talk","सेहत की बात"], words:`
+🤕|headache|सिरदर्द|a pain in your head
+🌡️|fever|बुख़ार|when your body is too hot because you are ill
+🤧|cold|ज़ुकाम|a common illness that makes your nose run
+😷|cough|खाँसी|air coming out of your throat with a noise
+💫|dizzy|चक्कर आना|feeling that everything is turning around you
+🛌|to rest|आराम करना|to stop working and relax
+🩹|to hurt|दर्द होना|to feel pain
+💪|healthy|स्वस्थ|strong and not ill
+🏋️|to exercise|व्यायाम करना|to move your body to stay strong
+🌱|to get better|ठीक होना|to become healthy again`, sents:`
+I haven't been feeling well since yesterday.|कल से मेरी तबीयत ठीक नहीं है।
+I have a sore throat and a cough.|मेरे गले में दर्द और खाँसी है।
+How long have you had this pain?|आपको यह दर्द कब से है?
+You should see a doctor.|आपको डॉक्टर को दिखाना चाहिए।
+I feel dizzy when I stand up.|खड़े होने पर मुझे चक्कर आता है।
+Are you allergic to anything?|क्या आपको किसी चीज़ से एलर्जी है?
+How often should I take this?|मुझे यह कितनी बार लेनी चाहिए?
+I'm trying to exercise more.|मैं ज़्यादा व्यायाम करने की कोशिश कर रहा हूँ।
+Get well soon.|जल्दी ठीक हो जाइए।
+I'm feeling much better now.|मैं अब काफ़ी बेहतर महसूस कर रहा हूँ।`, tip:"for अवधि के साथ और since शुरुआत के साथ आता है: for two days, since Monday. I am having fever की जगह I have a fever कहें।" },
+{ lv:2, name:["Travel problems","सफ़र की परेशानियाँ"], words:`
+⏱️|delay|देरी|when something happens later than planned
+🎫|boarding pass|बोर्डिंग पास|the card you need to get on a plane
+🛃|customs|सीमा शुल्क जाँच|the place where officers check your bags
+🔁|to change trains|रेल बदलना|to get off one train and onto another
+🚫|cancelled|रद्द|planned but not happening any more
+🛎️|reception|स्वागत कक्ष|the desk where hotel guests arrive
+🧭|direction|दिशा|the way to go
+🏃|to miss a flight|उड़ान छूट जाना|to arrive too late for your plane
+🧳|luggage|सामान|the bags you travel with
+↔️|return ticket|वापसी टिकट|a ticket to go and come back`, sents:`
+My flight has been cancelled.|मेरी उड़ान रद्द हो गई है।
+Is there another flight today?|क्या आज कोई और उड़ान है?
+My luggage hasn't arrived.|मेरा सामान नहीं आया है।
+Do I need to change trains?|क्या मुझे रेल बदलनी होगी?
+How long does it take to get there?|वहाँ पहुँचने में कितना समय लगता है?
+I have a reservation under the name Sharma.|शर्मा नाम से मेरी बुकिंग है।
+The air conditioner in my room doesn't work.|मेरे कमरे का एसी काम नहीं करता।
+Could you show me on the map?|क्या आप मुझे नक़्शे पर दिखा सकते हैं?
+We almost missed our train.|हमारी रेल छूटते-छूटते बची।
+What time do I need to check out?|मुझे कितने बजे कमरा ख़ाली करना है?`, tip:"luggage, furniture, advice और information गिने नहीं जाते, इसलिए luggages या an advice ग़लत है। a piece of advice या two pieces of luggage कहें।" },
+{ lv:2, name:["Giving opinions","अपनी राय देना"], words:`
+💭|opinion|राय|what you think about something
+👍|to agree|सहमत होना|to have the same idea as someone
+👎|to disagree|असहमत होना|to have a different idea
+⚖️|on the other hand|दूसरी ओर|used to show the opposite side
+📌|reason|कारण|why something happens
+🧪|for example|उदाहरण के लिए|used before showing one case
+🌟|advantage|फ़ायदा|something that helps you
+⚠️|disadvantage|नुक़सान|something that makes things harder
+🤷|to depend|निर्भर होना|to change because of something else
+🔥|to prefer|ज़्यादा पसंद करना|to like one thing more than another`, sents:`
+In my opinion, it's a great idea.|मेरी राय में यह बहुत अच्छा विचार है।
+I totally agree with you.|मैं आपसे पूरी तरह सहमत हूँ।
+I see your point, but I'm not sure.|मैं आपकी बात समझता हूँ, पर मुझे यक़ीन नहीं है।
+What do you think about working from home?|घर से काम करने के बारे में आप क्या सोचते हैं?
+It depends on the situation.|यह स्थिति पर निर्भर करता है।
+I'd rather live in a small town.|मैं छोटे शहर में रहना ज़्यादा पसंद करूँगा।
+The main reason is that it saves time.|मुख्य कारण यह है कि इससे समय बचता है।
+On the other hand, it can be lonely.|दूसरी ओर, इसमें अकेलापन हो सकता है।
+Why do you say that?|आप ऐसा क्यों कह रहे हैं?
+I've changed my mind.|मैंने अपना विचार बदल दिया है।`, tip:"I am agree ग़लत है; I agree कहें, क्योंकि agree ख़ुद क्रिया है। राय के बाद तुरंत because लगाकर कारण दें, इससे जवाब लंबा और स्वाभाविक बनता है।" },
+{ lv:2, name:["Phrasal verbs","दो शब्दों वाली क्रियाएँ"], words:`
+🏳️|to give up|हार मान लेना|to stop trying
+🔎|to find out|पता लगाना|to get information you did not have
+👶|to look after|देखभाल करना|to take care of someone
+🚀|to set off|रवाना होना|to begin a journey
+📅|to put off|टालना|to do something later than planned
+🤝|to get along|मिल-जुलकर रहना|to be friendly with someone
+💥|to break down|ख़राब हो जाना|to stop working, like a car
+🪫|to run out of|ख़त्म हो जाना|to have none left
+🎒|to pick up|लेने जाना|to go and collect someone
+🌅|to look forward to|बेसब्री से इंतज़ार करना|to feel happy about a future event`, sents:`
+Don't give up, you're doing well.|हार मत मानो, तुम अच्छा कर रहे हो।
+We've run out of milk.|हमारा दूध ख़त्म हो गया है।
+My car broke down on the way.|मेरी गाड़ी रास्ते में ख़राब हो गई।
+I'll pick you up at seven.|मैं तुम्हें सात बजे लेने आऊँगा।
+I'm looking forward to seeing you.|मैं आपसे मिलने का बेसब्री से इंतज़ार कर रहा हूँ।
+She looks after her younger brother.|वह अपने छोटे भाई की देखभाल करती है।
+I need to find out what happened.|मुझे पता लगाना है कि क्या हुआ।
+Stop putting it off and just start.|इसे टालना बंद करो और बस शुरू कर दो।
+Do you get along with your neighbours?|क्या आपकी अपने पड़ोसियों से बनती है?
+We should set off before sunrise.|हमें सूर्योदय से पहले रवाना हो जाना चाहिए।`, tip:"ऐसी क्रियाओं का मतलब अलग-अलग शब्दों से नहीं निकलता, इसलिए पूरा टुकड़ा याद करें। look forward to के बाद -ing आता है: looking forward to seeing you, to see you नहीं।" },
+{ lv:3, name:["Job interview","नौकरी का इंटरव्यू"], words:`
+💪|strength|ख़ूबी|something you are good at
+🧱|weakness|कमज़ोरी|something you are not good at yet
+🎯|goal|लक्ष्य|something you want to achieve
+🏆|achievement|उपलब्धि|something good you did through hard work
+🧗|challenge|चुनौती|something difficult that tests you
+👥|teamwork|मिलकर काम करना|working well with other people
+📜|qualification|योग्यता|an exam or course you have passed
+💰|salary|वेतन|the money you earn from a job
+🧭|responsible|ज़िम्मेदार|having the duty to take care of something
+🧩|to solve|हल करना|to find the answer to a problem`, sents:`
+Could you tell me a little about yourself?|क्या आप अपने बारे में थोड़ा बता सकते हैं?
+I've been working in this field for three years.|मैं इस क्षेत्र में तीन साल से काम कर रहा हूँ।
+One of my strengths is solving problems calmly.|मेरी एक ख़ूबी शांति से समस्याएँ हल करना है।
+I was responsible for a team of five.|मैं पाँच लोगों की टीम के लिए ज़िम्मेदार था।
+Why do you want to work with us?|आप हमारे साथ काम क्यों करना चाहते हैं?
+I'm looking for a new challenge.|मैं एक नई चुनौती की तलाश में हूँ।
+That's a good question. Let me think.|यह अच्छा सवाल है। मुझे सोचने दीजिए।
+I learned a lot from that mistake.|मैंने उस ग़लती से बहुत कुछ सीखा।
+Where do you see yourself in five years?|आप ख़ुद को पाँच साल बाद कहाँ देखते हैं?
+When can I expect to hear from you?|मुझे आपका जवाब कब तक मिल सकता है?`, tip:"myself Ravi ग़लत है; My name is Ravi या I'm Ravi कहें। अब तक चल रहे काम के लिए have been + -ing: I have been working here for three years. जवाब में स्थिति, आपका काम और नतीजा बताएँ।" },
+{ lv:3, name:["Everyday idioms","रोज़ के मुहावरे"], words:`
+🍰|a piece of cake|बाएँ हाथ का खेल|something very easy
+🌙|once in a blue moon|कभी-कभार|very rarely
+🤒|under the weather|थोड़ा अस्वस्थ|feeling slightly ill
+🧊|to break the ice|झिझक तोड़ना|to make people relax when they first meet
+📚|to hit the books|जमकर पढ़ाई करना|to study hard
+🎯|to get to the point|असली बात पर आना|to say the important thing without delay
+🤐|to keep a secret|राज़ रखना|not to tell anyone
+🧠|to keep in mind|ध्यान में रखना|to remember something important
+🐘|the elephant in the room|वह बात जिससे सब बच रहे हैं|an obvious problem nobody mentions
+🏁|to call it a day|आज के लिए काम ख़त्म करना|to stop working for today`, sents:`
+Don't worry, the test was a piece of cake.|चिंता मत करो, परीक्षा बहुत आसान थी।
+I'm feeling a bit under the weather.|मेरी तबीयत थोड़ी ठीक नहीं है।
+We eat out once in a blue moon.|हम कभी-कभार ही बाहर खाते हैं।
+He told a joke to break the ice.|उसने झिझक तोड़ने के लिए एक चुटकुला सुनाया।
+Let's get to the point.|असली बात पर आते हैं।
+I'm tired, let's call it a day.|मैं थक गया हूँ, आज के लिए बस करते हैं।
+Keep in mind that the shop closes early.|ध्यान रखना कि दुकान जल्दी बंद हो जाती है।
+Better late than never.|देर आए, दुरुस्त आए।
+It's up to you.|यह आप पर निर्भर है।
+I'll keep my fingers crossed for you.|मैं तुम्हारे लिए दुआ करूँगा।`, tip:"मुहावरे सुनकर समझना ज़्यादा ज़रूरी है; बोलते समय एक-दो ही काफ़ी हैं। raining cats and dogs जैसे मुहावरे किताबों में मिलते हैं, पर आज लोग बस It's pouring कहते हैं।" },
+{ lv:3, name:["Disagreeing politely","विनम्रता से असहमति"], words:`
+🕊️|polite|विनम्र|showing respect in what you say
+🪨|rude|अशिष्ट|not showing respect
+🙇|to apologise|माफ़ी माँगना|to say you are sorry
+🤝|compromise|समझौता|an answer where each side gives up a little
+😤|complaint|शिकायत|when you say something is not good enough
+🌀|misunderstanding|ग़लतफ़हमी|when people understand something in the wrong way
+💡|suggestion|सुझाव|an idea you offer someone
+🙅|to refuse|मना करना|to say no to something
+🧘|calm|शांत|not angry or excited
+🛠️|to deal with|निपटना|to do something about a problem`, sents:`
+I'm afraid I can't agree with that.|माफ़ कीजिए, मैं इससे सहमत नहीं हो सकता।
+I understand how you feel, but let's stay calm.|मैं आपकी भावना समझता हूँ, पर शांत रहते हैं।
+Would you mind lowering your voice?|क्या आप अपनी आवाज़ थोड़ी धीमी करेंगे?
+There seems to be a misunderstanding.|लगता है कोई ग़लतफ़हमी हुई है।
+I'd like to make a complaint.|मैं एक शिकायत करना चाहता हूँ।
+Maybe we could meet in the middle.|शायद हम बीच का रास्ता निकाल सकते हैं।
+I didn't mean to upset you.|मेरा इरादा आपको दुखी करने का नहीं था।
+I'd love to, but I already have plans.|मन तो बहुत है, पर मेरी पहले से योजना है।
+How about we try it another way?|क्यों न हम इसे दूसरे तरीक़े से करें?
+Let's agree to disagree.|चलिए, अपनी-अपनी राय पर रहते हैं।`, tip:"सीधे You are wrong कहने की जगह I'm afraid, I see it differently या maybe लगाएँ। Would you mind के बाद -ing आता है, और ‘ज़रूर’ के लिए जवाब No, not at all होता है, Yes नहीं!" },
+{ lv:3, name:["Meetings and talks","बैठक और प्रस्तुति"], words:`
+🎤|presentation|प्रस्तुति|a talk that explains something to a group
+👂|audience|श्रोता|the people who listen to a talk
+📋|agenda|कार्यसूची|the list of things to discuss in a meeting
+🖍️|to point out|ध्यान दिलाना|to tell people about a fact they may miss
+🧵|to sum up|सार बताना|to say the main ideas in a few words
+🗳️|decision|फ़ैसला|a choice you make after thinking
+⏸️|to interrupt|बीच में बोलना|to speak while someone else is speaking
+📈|to increase|बढ़ना|to become more
+📉|to decrease|घटना|to become less
+✅|to make sure|पक्का करना|to check that something is right`, sents:`
+Shall we get started?|क्या हम शुरू करें?
+Today I'm going to talk about three things.|आज मैं तीन बातों पर बोलूँगा।
+As you can see, sales have increased.|जैसा आप देख सकते हैं, बिक्री बढ़ी है।
+Sorry to interrupt, but I have a question.|बीच में बोलने के लिए माफ़ी, पर मेरा एक सवाल है।
+Could you explain that in more detail?|क्या आप इसे और विस्तार से समझा सकते हैं?
+Let's move on to the next point.|अब अगले बिंदु पर चलते हैं।
+If I understand correctly, you want more time.|अगर मैं सही समझा, तो आपको और समय चाहिए।
+To sum up, we have two options.|संक्षेप में, हमारे पास दो विकल्प हैं।
+Does anyone have any questions?|क्या किसी का कोई सवाल है?
+Thank you all for your time.|आप सभी के समय के लिए धन्यवाद।`, tip:"discuss के बाद about नहीं आता: Let's discuss the plan. बोलते समय First, Next, To sum up जैसे संकेत दें, ताकि सुनने वाले आपके साथ चल सकें।" },
+{ lv:3, name:["What if?","अगर ऐसा होता तो?"], words:`
+🌠|to wish|काश चाहना|to want something that is not true now
+🎲|unless|जब तक कि न|except if
+🔮|probably|शायद|very likely, but not sure
+😣|to regret|पछताना|to feel sorry about something you did
+🚪|opportunity|अवसर|a chance to do something good
+🦁|brave|बहादुर|not afraid of danger
+🌍|abroad|विदेश|in another country
+💡|to imagine|कल्पना करना|to make a picture in your mind
+🎁|to deserve|योग्य होना|to be good enough to get something
+🪜|instead|के बजाय|in place of something else`, sents:`
+If I were you, I would talk to her.|अगर मैं आपकी जगह होता, तो उससे बात करता।
+What would you do if you won a million rupees?|अगर आप दस लाख रुपये जीत जाएँ, तो क्या करेंगे?
+I wish I had more free time.|काश मेरे पास ज़्यादा ख़ाली समय होता।
+If I had known, I would have helped you.|अगर मुझे पता होता, तो मैंने आपकी मदद की होती।
+We'll be late unless we leave now.|अगर हम अभी नहीं निकले, तो देर हो जाएगी।
+I should have listened to you.|मुझे आपकी बात सुननी चाहिए थी।
+It might rain later.|बाद में बारिश हो सकती है।
+Imagine living in a house by the sea.|समुद्र किनारे घर में रहने की कल्पना कीजिए।
+You could have told me earlier.|आप मुझे पहले बता सकते थे।
+I would travel more if I could.|अगर हो सकता, तो मैं ज़्यादा यात्रा करता।`, tip:"तीन साँचे: If it rains, I will stay (हो सकता है). If I had money, I would travel (अभी कल्पना है). If I had known, I would have come (बीत चुका). if वाले हिस्से में would नहीं आता।" },
+{ lv:3, name:["Natural, fast speech","स्वाभाविक, तेज़ अंग्रेज़ी"], words:`
+🤏|kind of|कुछ-कुछ|a little, in some way
+🧭|by the way|वैसे|used to add a new topic
+🫴|actually|असल में|used to give the real fact
+📣|basically|मूल रूप से|used to give the main idea simply
+🙌|no wonder|कोई हैरानी नहीं|it is not surprising
+🥳|definitely|बिल्कुल|without any doubt
+🤯|to figure out|समझ लेना|to understand after thinking
+⏲️|in a while|थोड़ी देर में|after some time
+🧃|to hang out|साथ समय बिताना|to spend relaxed time with friends
+🔚|anyway|ख़ैर|used to end or change a topic`, sents:`
+What are you up to this evening?|आज शाम क्या कर रहे हो?
+I'm gonna grab a coffee. Do you want one?|मैं कॉफ़ी लेने जा रहा हूँ। तुम्हें चाहिए?
+By the way, have you seen my charger?|वैसे, क्या तुमने मेरा चार्जर देखा है?
+Actually, I'm not sure about that.|असल में, मुझे इस बारे में यक़ीन नहीं है।
+You know what I mean?|मेरा मतलब समझ रहे हो?
+I can't figure out how this works.|मुझे समझ नहीं आ रहा कि यह कैसे काम करता है।
+That's exactly what I was going to say.|मैं बिल्कुल यही कहने वाला था।
+No wonder you're so tired.|कोई हैरानी नहीं कि तुम इतने थके हुए हो।
+Anyway, I'd better get going.|ख़ैर, अब मुझे चलना चाहिए।
+Let me know if you need anything.|कुछ चाहिए हो तो मुझे बताना।`, tip:"तेज़ बोलते समय शब्द जुड़ते हैं: going to → gonna, want to → wanna, What are you → whaddaya. सुनकर पहचानें, पर लिखते समय पूरा रूप लिखें। रुकना हो तो Well या Let me think कहें।" }
+];
+/* Extra spoken sentences for units 1-12, four each: English | Hindi */
+const EN_EXTRA = [`
+Good morning! Did you sleep well?|सुप्रभात! क्या आप अच्छे से सोए?
+I'm doing great. How about you?|मैं बढ़िया हूँ। और आप?
+Sorry I'm late.|देर से आने के लिए माफ़ी।
+Have a nice day!|आपका दिन शुभ हो!`,`
+Where are you from?|आप कहाँ से हैं?
+I'm not a teacher, I'm a student.|मैं शिक्षक नहीं हूँ, मैं छात्र हूँ।
+Are you married?|क्या आप शादीशुदा हैं?
+She's from a small town.|वह एक छोटे शहर से है।`,`
+How old are you?|आपकी उम्र कितनी है?
+There are seven days in a week.|एक हफ़्ते में सात दिन होते हैं।
+Can I have your phone number?|क्या मुझे आपका फ़ोन नंबर मिल सकता है?
+How many brothers do you have?|आपके कितने भाई हैं?`,`
+Would you like some tea?|क्या आप थोड़ी चाय लेंगे?
+I'm really hungry.|मुझे बहुत भूख लगी है।
+Can I have a glass of water?|क्या मुझे एक गिलास पानी मिल सकता है?
+What did you have for breakfast?|आपने नाश्ते में क्या खाया?`,`
+How is your family?|आपका परिवार कैसा है?
+I have two sisters and a brother.|मेरी दो बहनें और एक भाई है।
+My parents live in a village.|मेरे माता-पिता गाँव में रहते हैं।
+Who is the oldest in your family?|आपके परिवार में सबसे बड़ा कौन है?`,`
+Is this your bag?|क्या यह आपका बैग है?
+I can't find my keys.|मुझे अपनी चाबियाँ नहीं मिल रही हैं।
+What's your favourite colour?|आपका पसंदीदा रंग कौन-सा है?
+These shoes are too small.|ये जूते बहुत छोटे हैं।`,`
+What time do you get up?|आप कितने बजे उठते हैं?
+I go to work by bus.|मैं बस से काम पर जाता हूँ।
+What are you doing right now?|आप अभी क्या कर रहे हैं?
+I don't have time today.|आज मेरे पास समय नहीं है।`,`
+Is it far from here?|क्या यह यहाँ से दूर है?
+Go straight and then turn right.|सीधे जाइए और फिर दाएँ मुड़िए।
+How do I get to the hotel?|मैं होटल कैसे पहुँचूँ?
+Please stop here.|कृपया यहाँ रोकिए।`,`
+See you on Friday.|शुक्रवार को मिलते हैं।
+When is your birthday?|आपका जन्मदिन कब है?
+I'll be there in five minutes.|मैं पाँच मिनट में वहाँ पहुँचूँगा।
+Are you free this evening?|क्या आप आज शाम ख़ाली हैं?`,`
+Are you feeling okay?|क्या आप ठीक महसूस कर रहे हैं?
+I have a cold.|मुझे ज़ुकाम है।
+My back hurts a lot.|मेरी पीठ में बहुत दर्द है।
+You should get some rest.|आपको थोड़ा आराम करना चाहिए।`,`
+What did you do yesterday?|आपने कल क्या किया?
+I went to the market with my friend.|मैं अपने दोस्त के साथ बाज़ार गया।
+I forgot to call you.|मैं आपको फ़ोन करना भूल गया।
+Where did you buy that?|आपने वह कहाँ से ख़रीदा?`,`
+What are you going to do tomorrow?|आप कल क्या करने वाले हैं?
+I hope you feel better soon.|उम्मीद है आप जल्द बेहतर महसूस करेंगे।
+I'd like to speak English fluently.|मैं धाराप्रवाह अंग्रेज़ी बोलना चाहता हूँ।
+I'll do my best.|मैं अपनी पूरी कोशिश करूँगा।`];
+/* Listening stories. Lines: speaker(A/B) | English | Hindi. Questions: question | right answer | wrong | wrong */
+const STORIES = [
+{ lv:0, pic:"🚌", name:["At the bus stop","बस स्टॉप पर"], who:["Asha","Tom"], lines:`
+A|Hello! Is this bus going to the station?|नमस्ते! क्या यह बस स्टेशन जा रही है?
+B|No, it isn't. You need bus number seven.|नहीं। आपको सात नंबर की बस चाहिए।
+A|Oh, thank you. When does it come?|ओह, धन्यवाद। वह कब आती है?
+B|It comes every ten minutes.|वह हर दस मिनट में आती है।
+A|Great. How much is the ticket?|बढ़िया। टिकट कितने का है?
+B|It's twenty rupees.|बीस रुपये का।`, qs:`
+Where does Asha want to go?|To the station|To the airport|To the market
+Which bus does she need?|Number seven|Number ten|Number twenty
+How often does the bus come?|Every ten minutes|Every seven minutes|Every hour`},
+{ lv:0, pic:"☕", name:["Two coffees","दो कॉफ़ी"], who:["Waiter","Ravi"], lines:`
+A|Good morning! What would you like?|सुप्रभात! आप क्या लेंगे?
+B|Two coffees, please. One without sugar.|दो कॉफ़ी, कृपया। एक बिना चीनी की।
+A|Sure. Anything to eat?|ज़रूर। खाने के लिए कुछ?
+B|Yes, some bread and cheese, please.|हाँ, थोड़ी ब्रेड और चीज़।
+A|Is that for here or to take away?|यहीं खाएँगे या ले जाएँगे?
+B|To take away. I'm late for work!|ले जाऊँगा। मुझे काम के लिए देर हो रही है!`, qs:`
+How many coffees does Ravi order?|Two|One|Three
+What does he want to eat?|Bread and cheese|Rice and eggs|Nothing
+Why does he take it away?|He is late for work|The café is full|He doesn't like the café`},
+{ lv:0, pic:"📷", name:["A family photo","परिवार की तस्वीर"], who:["Sara","Imran"], lines:`
+A|Is this your family?|क्या यह आपका परिवार है?
+B|Yes. This is my mother and that's my sister, Noor.|हाँ। यह मेरी माँ हैं और वह मेरी बहन नूर है।
+A|What does your sister do?|आपकी बहन क्या करती है?
+B|She's a teacher. She works in Mumbai.|वह शिक्षिका है। मुंबई में काम करती है।
+A|And who is the little boy?|और यह छोटा लड़का कौन है?
+B|That's me! I was five years old.|वह मैं हूँ! मैं पाँच साल का था।`, qs:`
+What is Noor's job?|Teacher|Doctor|Student
+Where does Noor work?|In Mumbai|In Delhi|At home
+Who is the little boy?|Imran|Sara's brother|Noor's son`},
+{ lv:1, pic:"👕", name:["The wrong shirt","ग़लत कमीज़"], who:["Assistant","Meera"], lines:`
+A|Hi there. How can I help you?|नमस्ते। मैं आपकी क्या मदद करूँ?
+B|I bought this shirt yesterday, but it's too small.|मैंने कल यह कमीज़ ख़रीदी थी, पर यह बहुत छोटी है।
+A|No problem. Would you like a bigger one?|कोई बात नहीं। क्या आप बड़ी लेना चाहेंगी?
+B|Yes, please, in blue if you have it.|हाँ, और हो सके तो नीले रंग में।
+A|Let me check. Sorry, we only have green left.|मैं देखता हूँ। माफ़ कीजिए, अब सिर्फ़ हरी बची है।
+B|In that case, could I get a refund instead?|तब तो क्या मुझे पैसे वापस मिल सकते हैं?
+A|Of course. Do you have the receipt?|बिल्कुल। क्या आपके पास रसीद है?`, qs:`
+What is wrong with the shirt?|It's too small|It's the wrong colour|It has a hole
+Which colour is still in the shop?|Green|Blue|Red
+What does Meera finally ask for?|Her money back|A different shirt|A discount`},
+{ lv:1, pic:"📞", name:["A phone call","एक फ़ोन कॉल"], who:["Receptionist","Karan"], lines:`
+A|Good afternoon, City Clinic. How may I help you?|नमस्कार, सिटी क्लिनिक। मैं आपकी क्या मदद करूँ?
+B|Hello. I'd like to make an appointment with Dr Rao.|नमस्ते। मैं डॉ. राव से मिलने का समय लेना चाहता हूँ।
+A|Is Tuesday at ten okay for you?|क्या मंगलवार दस बजे आपके लिए ठीक है?
+B|I'm afraid I work in the morning. Do you have anything after five?|माफ़ कीजिए, सुबह मुझे काम होता है। क्या पाँच बजे के बाद कुछ है?
+A|Let me see. There's one at half past five on Wednesday.|देखती हूँ। बुधवार को साढ़े पाँच बजे एक है।
+B|Perfect. I'll take that one.|बहुत बढ़िया। मैं वही ले लूँगा।
+A|Great. Please arrive ten minutes early.|ठीक है। कृपया दस मिनट पहले पहुँचें।`, qs:`
+Why can't Karan come on Tuesday at ten?|He works in the morning|He is travelling|The doctor is away
+When is his appointment?|Wednesday at 5:30|Tuesday at 10:00|Wednesday at 5:00
+What time should he arrive?|5:20|5:30|5:40`},
+{ lv:1, pic:"🌧️", name:["Weekend plans","सप्ताहांत की योजना"], who:["Priya","Dan"], lines:`
+A|Hey, are you doing anything this weekend?|सुनो, इस सप्ताहांत कुछ कर रहे हो?
+B|I was going to go hiking, but it's supposed to rain.|मैं पहाड़ पर जाने वाला था, पर बारिश होने वाली है।
+A|That's a shame. Do you want to come to my place instead?|यह तो बुरा हुआ। उसकी जगह मेरे घर आओगे?
+B|Sure! What's the plan?|ज़रूर! क्या योजना है?
+A|A few friends are coming over to cook and watch a film.|कुछ दोस्त खाना पकाने और फ़िल्म देखने आ रहे हैं।
+B|Sounds fun. Should I bring anything?|मज़ेदार लगता है। क्या मैं कुछ लाऊँ?
+A|Just some dessert, and don't be late like last time!|बस कुछ मीठा, और पिछली बार की तरह देर मत करना!`, qs:`
+Why did Dan's plan change?|Because of the rain|Because he is ill|Because he has work
+What will they do at Priya's place?|Cook and watch a film|Go hiking|Study together
+What do we learn about Dan?|He was late last time|He can't cook|He doesn't like films`},
+{ lv:2, pic:"🧳", name:["The missing suitcase","खोया हुआ सूटकेस"], who:["Officer","Leela"], lines:`
+A|Good evening. What seems to be the problem?|शुभ संध्या। क्या परेशानी है?
+B|I've been waiting for an hour, but my suitcase hasn't come out.|मैं एक घंटे से इंतज़ार कर रही हूँ, पर मेरा सूटकेस नहीं आया।
+A|I'm sorry about that. Which flight were you on?|इसके लिए माफ़ी। आप किस उड़ान से आई थीं?
+B|The one from Dubai. I had to change planes because the first flight was delayed.|दुबई वाली से। पहली उड़ान में देरी हुई थी, इसलिए मुझे विमान बदलना पड़ा।
+A|I see. Your bag probably didn't make the connection.|समझ गया। शायद आपका बैग दूसरी उड़ान तक नहीं पहुँच पाया।
+B|So what happens now? I've got a wedding tomorrow!|तो अब क्या होगा? कल मुझे एक शादी में जाना है!
+A|It should arrive on the morning flight. We'll deliver it to your hotel by noon.|वह सुबह की उड़ान से आ जाना चाहिए। हम दोपहर तक आपके होटल पहुँचा देंगे।
+B|Alright. Could you give me that in writing, please?|ठीक है। क्या आप मुझे यह लिखकर दे सकते हैं?`, qs:`
+Why did Leela change planes?|Her first flight was delayed|She lost her ticket|She missed the wedding
+What probably happened to the bag?|It missed the second flight|It was stolen|She left it at the hotel
+Why is she worried?|She has a wedding tomorrow|She has no hotel|She has to fly back tonight
+What does she ask for at the end?|A written promise|A new suitcase|A taxi`},
+{ lv:2, pic:"💻", name:["Working from home","घर से काम"], who:["Neha","Sam"], lines:`
+A|So, how are you finding working from home?|तो, घर से काम करना कैसा लग रहा है?
+B|To be honest, I have mixed feelings about it.|सच कहूँ तो, मेरे मन में दोनों बातें हैं।
+A|Really? I thought you hated the train.|सच में? मुझे लगा तुम्हें रेल का सफ़र नापसंद था।
+B|I did! I save two hours a day, which is brilliant. But I miss chatting with people.|था! मेरे रोज़ दो घंटे बचते हैं, जो बढ़िया है। पर मुझे लोगों से गपशप की कमी खलती है।
+A|Yeah, I get that. I'd go crazy without my colleagues.|हाँ, समझती हूँ। अपने सहकर्मियों के बिना मैं तो पागल हो जाऊँ।
+B|I've asked my boss if I can come in twice a week.|मैंने अपने बॉस से पूछा है कि क्या मैं हफ़्ते में दो बार आ सकता हूँ।
+A|That sounds like the best of both worlds.|यह तो दोनों का सबसे अच्छा मेल है।`, qs:`
+How does Sam feel about working from home?|He likes and dislikes parts of it|He hates it|He loves everything about it
+What does he miss?|Talking to people|The train journey|His office desk
+What did he ask his boss for?|Two office days a week|More money|A new job`},
+{ lv:2, pic:"🔑", name:["Locked out","बाहर बंद"], who:["Nina","Joe"], lines:`
+A|You won't believe the morning I've had.|मेरी सुबह कैसी रही, तुम यक़ीन नहीं करोगे।
+B|Why, what happened?|क्यों, क्या हुआ?
+A|I was taking out the rubbish when the door closed behind me.|मैं कूड़ा बाहर ले जा रही थी कि पीछे से दरवाज़ा बंद हो गया।
+B|Oh no! And your keys were inside?|अरे नहीं! और चाबियाँ अंदर थीं?
+A|Keys, phone, everything. And I was in my pyjamas!|चाबियाँ, फ़ोन, सब कुछ। और मैं पजामे में थी!
+B|So how did you get back in?|तो फिर अंदर कैसे गईं?
+A|Luckily, my neighbour had a spare key. I'd given it to her last year and forgotten.|क़िस्मत से मेरी पड़ोसी के पास एक अतिरिक्त चाबी थी। मैंने पिछले साल दी थी और भूल गई थी।
+B|You should buy her some flowers!|तुम्हें उनके लिए फूल ख़रीदने चाहिए!`, qs:`
+What was Nina doing when the door closed?|Taking out the rubbish|Going to work|Talking to her neighbour
+What was inside the house?|Her keys and phone|Only her shoes|Her neighbour
+How did she get in?|With a spare key|Through a window|She called the police
+Why did the neighbour have a key?|Nina gave it to her last year|She found it that day|She lives with Nina`},
+{ lv:3, pic:"🧑‍💼", name:["The interview","इंटरव्यू"], who:["Manager","Arjun"], lines:`
+A|Thanks for coming in, Arjun. Tell me about a problem you solved at work.|आने के लिए धन्यवाद, अर्जुन। काम पर हल की गई किसी समस्या के बारे में बताइए।
+B|Sure. Last year we kept losing customers, and nobody knew why.|ज़रूर। पिछले साल हमारे ग्राहक घटते जा रहे थे और किसी को कारण पता नहीं था।
+A|Interesting. So what did you do?|दिलचस्प। तो आपने क्या किया?
+B|I called thirty of them and just listened. It turned out our replies were too slow.|मैंने उनमें से तीस को फ़ोन किया और बस सुना। पता चला कि हमारे जवाब बहुत धीमे थे।
+A|And were you able to fix that?|और क्या आप इसे ठीक कर पाए?
+B|We set a rule: every message gets an answer within a day. Within three months, complaints had dropped by half.|हमने नियम बनाया: हर संदेश का जवाब एक दिन में। तीन महीने में शिकायतें आधी रह गईं।
+A|Impressive. If you could do it again, what would you change?|शानदार। अगर दोबारा करना हो, तो आप क्या बदलेंगे?
+B|I would have talked to customers much sooner.|मैं ग्राहकों से बहुत पहले बात करता।`, qs:`
+Why were customers leaving?|Replies were too slow|Prices were too high|The product was bad
+How did Arjun find the reason?|He phoned customers|He read a report|He asked his boss
+What was the result?|Half as many complaints|Thirty new customers|A bigger team
+What does he regret?|Not talking to customers earlier|Taking the job|Making the rule`},
+{ lv:3, pic:"🍽️", name:["The elephant in the room","वह बात जो कोई नहीं कह रहा"], who:["Zoya","Mark"], lines:`
+A|Okay, can we talk about the elephant in the room?|ठीक है, क्या हम उस बात पर आएँ जिससे सब बच रहे हैं?
+B|You mean the restaurant? I was hoping you wouldn't bring it up.|रेस्तराँ वाली? मुझे उम्मीद थी कि तुम वह बात नहीं छेड़ोगी।
+A|Mark, we've lost money three months in a row.|मार्क, लगातार तीन महीने से हमें घाटा हो रहा है।
+B|I know, but if we give up now, all that work was for nothing.|जानता हूँ, पर अब हार मान ली तो सारी मेहनत बेकार जाएगी।
+A|I'm not saying we should close. I'm saying we can't carry on like this.|मैं बंद करने को नहीं कह रही। मैं कह रही हूँ कि ऐसे नहीं चल सकता।
+B|Fair enough. What do you have in mind?|ठीक बात है। तुम्हारे मन में क्या है?
+A|A smaller menu, and only open for dinner. We'd cut costs without losing our regulars.|छोटा मेन्यू और सिर्फ़ रात का खाना। ख़र्च घटेगा और पुराने ग्राहक भी बने रहेंगे।
+B|I hate to admit it, but that actually makes sense.|मानने का मन तो नहीं, पर यह बात असल में समझदारी की है।`, qs:`
+What is the problem?|The restaurant is losing money|They can't find a chef|They want to move city
+What does Zoya want to do?|Change how the restaurant works|Close it at once|Borrow more money
+What is part of her plan?|Opening only for dinner|A bigger menu|Higher prices
+How does Mark react at the end?|He agrees, a little unwillingly|He gets angry|He leaves`},
+{ lv:3, pic:"🎬", name:["Fast chat between friends","दोस्तों की तेज़ बातचीत"], who:["Ella","Rohan"], lines:`
+A|Hey, what are you up to tonight?|अरे, आज रात क्या कर रहे हो?
+B|Not much. I was gonna stay in, why?|कुछ ख़ास नहीं। घर पर ही रहने वाला था, क्यों?
+A|A bunch of us are heading out for that new film. You in?|हम कई लोग वह नई फ़िल्म देखने जा रहे हैं। चलोगे?
+B|Ugh, I'd love to, but I'm kind of broke this month.|उफ़, मन तो बहुत है, पर इस महीने हाथ थोड़ा तंग है।
+A|Don't worry about it, it's on me. You got the pizza last time.|उसकी चिंता मत करो, मेरी तरफ़ से। पिछली बार पिज़्ज़ा तुमने खिलाया था।
+B|Are you sure? Alright, I'm in. What time?|पक्का? ठीक है, मैं चलूँगा। कितने बजे?
+A|It starts at eight, so let's say half seven outside.|आठ बजे शुरू है, तो साढ़े सात बजे बाहर मिलते हैं।
+B|Cool. I might be five minutes late, though.|बढ़िया। पर मुझे पाँच मिनट की देर हो सकती है।`, qs:`
+Why does Rohan say no at first?|He doesn't have much money|He is busy|He has seen the film
+What does "it's on me" mean?|Ella will pay|Ella will drive|Ella is responsible for the film
+When will they meet?|At 7:30|At 7:00|At 8:00`}
+];
+/* Scenes for free conversation with Claude */
+const SCENES = [
+  [0,"👋","Meet someone new","नए इंसान से मिलें","a friendly new neighbour called Maya who has just moved in next door"],
+  [0,"🍛","Order in a restaurant","रेस्तराँ में ऑर्डर दें","a cheerful waiter in a small restaurant"],
+  [0,"🛍️","Buy a gift","उपहार ख़रीदें","a shop assistant helping a customer choose a gift"],
+  [1,"🗺️","Ask for directions","रास्ता पूछें","a local person in a busy city whom a visitor stops to ask the way"],
+  [1,"🏨","Check in to a hotel","होटल में चेक-इन","a hotel receptionist; there is a small problem with the booking"],
+  [1,"☎️","Make a phone call","फ़ोन पर बात करें","a receptionist on the phone, helping someone book or change an appointment"],
+  [2,"📰","Talk about your day","अपने दिन के बारे में","a close friend catching up over tea and asking curious follow-up questions"],
+  [2,"😤","Make a complaint","शिकायत करें","a customer service agent for an online shop; the customer's order arrived broken"],
+  [2,"✈️","Trouble at the airport","हवाई अड्डे पर परेशानी","an airline agent; the traveller's flight has been cancelled"],
+  [3,"💼","Job interview","नौकरी का इंटरव्यू","a professional but kind interviewer; first ask which job the person is applying for"],
+  [3,"⚖️","Friendly debate","दोस्ताना बहस","a friend who politely takes the opposite side on an everyday topic, such as city life or village life, and asks for reasons"],
+  [3,"🎤","Present an idea","अपना विचार पेश करें","a colleague listening to a short presentation, who asks clear questions afterwards"]
+];
+const LEVELS = [["Beginner","शुरुआती"],["Everyday","रोज़मर्रा"],["Confident","आत्मविश्वास"],["Fluent","धाराप्रवाह"]];
+const BASE_UNITS = UNITS.length;
+EN_EXTRA.forEach((t, u) => t.trim().split("\n").forEach(r => { const [en, hi] = r.split("|"); S.push({ id: S.length, u, en, hi }); }));
+EN_MORE.forEach(m => { const u = UNITS.length; UNITS.push({ name: m.name, lv: m.lv, tips: { en: ["", m.tip] } });
+  m.words.trim().split("\n").forEach(r => { const [pic, en, hi, def] = r.split("|"); W.push({ id: W.length, u, pic, en, hi, def }); });
+  m.sents.trim().split("\n").forEach(r => { const [en, hi] = r.split("|"); S.push({ id: S.length, u, en, hi }); }); });
+STORIES.forEach(s => { s.lines = s.lines.trim().split("\n").map(r => r.split("|")); s.qs = s.qs.trim().split("\n").map(r => r.split("|")); });
+if (typeof module !== "undefined") module.exports = { UNITS, W, S, STORIES };
+</script>
+<script>
+/* Macaw: lessons, games, ranks. Course content lives in data.js. */
+{
+const $ = s => document.querySelector(s), app = $("#app"), nav = $("#nav"), mod = $("#mod"), toastEl = $("#toast");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const shuf = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const norm = s => s.toLowerCase().replace(/œ/g, "oe").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’`]/g, "'").replace(/[.,!?¿¡]/g, "").replace(/\s+/g, " ").trim();
+const day = (d = new Date()) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const plus = n => { const d = new Date(); d.setDate(d.getDate() + n); return day(d); };
+const week = () => { const d = new Date(); return plus(-((d.getDay() + 6) % 7)); };
+
+/* ---------- pictures ---------- */
+const BIRDS = [["#f0362f","#ffc918","#1757e8"],["#1757e8","#ffc918","#0b2f8f"],["#0a9a5b","#ff5a3c","#ffc918"],["#ff8a1f","#fff","#7a2fd0"],["#f25ca2","#ffe08a","#7a2fd0"],["#fff","#ffc918","#b9b4dc"]];
+const bird = (k = 0, cls = "") => { const [a, b, c] = BIRDS[k] || BIRDS[0]; return `<svg class="${cls}" viewBox="0 0 120 170" aria-hidden="true"><path d="M46 104 28 166q10 3 15-4l22-52z" fill="${c}"/><path d="M56 108 46 168q9 1 13-6l14-52z" fill="${a}"/><path d="M30 66C28 22 50 6 72 8c22 2 34 18 32 38-1 42-14 76-42 76-24 0-31-28-32-56z" fill="${a}"/><path d="M32 60c-6 34 4 60 28 60 6-20 2-46-28-60z" fill="${c}"/><path d="M32 60c-3 12-3 22-1 32 12 2 22-2 24-12-6-9-13-15-23-20z" fill="${b}"/><path d="M68 22c16-6 32 2 34 20 0 12-10 18-20 16-14-2-22-26-14-36z" fill="#fff"/><path d="M90 24c18-2 28 12 24 30-2 8-6 12-10 14 0-10-4-14-12-15-8-8-10-22-2-29z" fill="#1b1838"/><path d="M92 55c6 0 10 4 9 12-8 2-14-4-14-11z" fill="#3d3970"/><circle cx="82" cy="35" r="7" fill="#1b1838"/><circle cx="84.500" cy="32.500" r="2.300" fill="#fff"/><path d="M54 120v10m8-10v10" stroke="#1b1838" stroke-width="5" stroke-linecap="round"/></svg>`; };
+const SKY = { en:["#bfe3f2","#f6d9c9"], es:["#ffd257","#ff9f5a"], fr:["#ffc4d6","#c9d6ff"], pt:["#8fe3ea","#ffe9a8"] };
+const LAND = {
+  en:`<path d="M0 210q60-22 130-8t270-6v64H0z" fill="#7a93a8"/><g><path d="M246 84h52v140h-52z" fill="#d9a441"/><path d="M284 84h14v140h-14z" fill="#b27f26"/><path d="M240 78h64v14h-64zM242 134h60v8h-60z" fill="#8a5d17"/><path d="M246 78 272 26l26 52z" fill="#3d4f63"/><path d="M272 26v-16" stroke="#3d4f63" stroke-width="4"/><circle cx="272" cy="113" r="17" fill="#fff"/><path d="M272 102v11l8 5" stroke="#1b1838" stroke-width="3" fill="none"/><path d="M256 150v66m11-66v66m11-66v66" stroke="#8a5d17" stroke-width="3"/></g><path d="M20 196h112v42H20z" fill="#c8202f"/><path d="M20 172h112v28H20z" fill="#e5313f"/><path d="M28 178h20v14H28zm26 0h20v14H54zm26 0h20v14H80zm26 0h20v14h-20zM28 206h20v14H28zm26 0h20v14H54zm26 0h20v14H80z" fill="#cdeaf5"/><circle cx="46" cy="240" r="9" fill="#1b1838"/><circle cx="108" cy="240" r="9" fill="#1b1838"/>`,
+  es:`<circle cx="70" cy="96" r="34" fill="#fff3b8"/><path d="M0 200q90-46 190-14t210-16v90H0z" fill="#d8772f"/><path d="M0 226q120-30 220-8t180-8v50H0z" fill="#b4531c"/><path d="M238 116h56l10 106h-76z" fill="#fff"/><path d="M274 116h20l10 106h-20z" fill="#e3d6c8"/><path d="M234 118q32-54 64 0z" fill="#3a3560"/><path d="M258 190h18v32h-18z" fill="#6b3f1f"/><g stroke="#5b3215" stroke-width="4" fill="#fff8e6"><path d="M264 104 204 60l8-12 56 48zM268 104l44-60 12 8-50 56zM266 108l60 44-8 12-56-48zM262 108l-44 60-12-8 50-56z"/></g><circle cx="265" cy="106" r="6" fill="#5b3215"/>`,
+  fr:`<circle cx="80" cy="84" r="26" fill="#fff" opacity=".8"/><path d="M0 206q100-20 200-6t200-8v68H0z" fill="#7c8fd6"/><g fill="#4a4478"><path d="M272 20h6l5 62h-16zM264 84h22l6 46h-34zM254 132h42l22 92h-26q-6-34-17-34t-17 34h-26z"/></g><path d="M276 20h2l5 62h-6zM277 84h9l6 46h-12zM280 132h16l22 92h-26q-4-28-12-33z" fill="#322c5c"/><path d="M256 126h38v8h-38zM264 80h22v6h-22zM246 176h58v7h-58z" fill="#6d66a8"/><path d="M0 224q110-18 210-4t190-6v46H0z" fill="#3e9b62"/>`,
+  pt:`<circle cx="76" cy="80" r="28" fill="#fff" opacity=".85"/><path d="M160 214q30-120 74-122 40 2 62 60 20 40 104 62v20H160z" fill="#3a8d78"/><path d="M234 92q40 2 62 60 20 40 104 62v20H262q12-80-28-142z" fill="#256b5b"/><path d="M0 206h400v54H0z" fill="#1c9fb8"/><path d="M0 232q50-14 100 0t100 0 100 0 100 0v28H0z" fill="#ffe2a0"/><g stroke="#8a5628" stroke-width="7" fill="none"><path d="M44 236q10-44 2-76"/></g><path d="M46 160q-30-18-44 8 22-10 44-8zm0 0q-10-34-38-26 26 4 38 26zm0 0q8-34 38-24-26 4-38 24zm0 0q32-16 42 12-20-14-42-12z" fill="#0d7a4e"/><path d="M196 206h70l-10 16h-50z" fill="#f0362f"/><path d="M230 204v-50l30 46z" fill="#fff"/>` };
+const scene = l => `<svg class="scene" viewBox="0 -100 400 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sk" x2="0" y2="1"><stop stop-color="${SKY[l][0]}"/><stop offset="1" stop-color="${SKY[l][1]}"/></linearGradient></defs><path d="M0-400h400v660H0z" fill="url(#sk)"/>${LAND[l]}</svg>`;
+const ic = (d, f) => `<svg viewBox="0 0 24 24" aria-hidden="true" ${f ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round"'}>${d}</svg>`;
+const I = { learn:ic('<path d="M4 20c0-6 16-4 16-10S9 9 9 4"/><circle cx="9" cy="4" r="1.500"/><circle cx="4" cy="20" r="1.500"/>'), play:ic('<path d="M7 7h10a5 5 0 0 1 4 8c-1 4-4 3-6 0H9c-2 3-5 4-6 0a5 5 0 0 1 4-8zM8 10v3M6.500 11.500h3M16 11.500h.1"/>'), words:ic('<path d="M4 5h10v14H4zM14 7l5-1 2 13-7 1"/>'), ranks:ic('<path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H3c0 4 2 5 4 5M17 6h4c0 4-2 5-4 5M12 15v4M8 20h8"/>'), talk:ic('<path d="M3 4h18v12H11l-5 5v-5H3z"/><path d="M8 10h8"/>'), mic:"", me:ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-9 15-9 16 0"/>'), say:ic('<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9c2 2 2 4 0 6M19 6c4 4 4 8 0 12"/>'), crown:ic('<path d="M3 7l5 4 4-7 4 7 5-4-2 12H5z"/>', 1), fire:ic('<path d="M12 2c1 5 6 7 6 13a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 2 3 4 2-3 2-6 1-10z"/>', 1), bolt:ic('<path d="M13 2 4 14h6l-1 8 9-12h-6z"/>', 1) };
+
+/* ---------- ranks and badges ---------- */
+const RANKS = [["Egg",0],["Hatchling",100],["Fledgling",300],["Chatterer",700],["Mimic",1300],["Storyteller",2200],["Globetrotter",3500],["Polyglot",5200],["Maestro",7500],["Golden Macaw",10000]];
+const rank = xp => { let i = 0; RANKS.forEach((r, k) => { if (xp >= r[1]) i = k; }); return i; };
+const BOTS = [["Pico",3,60],["Luma",4,110],["Tuki",2,170],["Rafa",1,240],["Zuzu",5,330],["Kiki",0,450],["Bolt",3,620]];
+const botXp = (b, full) => { const w = week(), d = new Date(), seed = [...(b[0] + w)].reduce((s, c) => (s * 31 + c.charCodeAt(0)) % 997, 7) / 997, goal = b[2] * (.7 + seed * .6), t = full ? 1 : (((d.getDay() + 6) % 7) + d.getHours() / 24) / 7; return Math.floor(goal * t / 5) * 5; };
+const BADGES = [
+  ["First flight","Finish one lesson", p => p.n.les >= 1], ["Perfect landing","Finish a lesson with no mistakes", p => p.n.perf >= 1],
+  ["Three in a row","Reach a 3-day streak", p => p.n.best >= 3], ["Week on the wing","Reach a 7-day streak", p => p.n.best >= 7],
+  ["Hot beak","Get 10 right in a row", p => p.n.combo >= 10], ["Word nest","Learn 50 words", p => known(p) >= 50],
+  ["Unit master","Win a unit challenge", p => p.n.boss >= 1], ["Speed wing","Score 25 in Word rush", p => p.n.rush >= 25],
+  ["Two tongues","Start two languages", p => Object.values(p.prog).filter(x => Object.keys(x.st).length).length >= 2],  ["Good listener","Understand five stories", p => Object.keys(p.prog.en?.sto || {}).length >= 5], ["Chatterbox","Speak 50 lines in English", p => (p.n.say || 0) >= 50], ["Real talk","Finish three conversations", p => (p.n.chat || 0) >= 3],
+  ["On the podium","End a week in the top three", p => p.cups.length >= 1]];
+const known = p => Object.values(p.prog).reduce((s, x) => s + Object.keys(x.srs).filter(k => k[0] === "w").length, 0);
+
+/* ---------- saved state ---------- */
+const KEY = "macaw-v1";
+let A = { ts: 0, cur: null, ps: [], del: [], sound: true, bots: true }, view = "learn", L = null, G = null, T = null, C = null, cloud = null, uid = null, cloudOk = false, synced = false, others = [], tab = "week", q = "", draft = { lang: "es", base: "en", name: "" }, adding = false;
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s?.ps) A = { ...A, ...s }; } catch {}
+const P = () => A.ps.find(p => p.id === A.cur) || A.ps[0];
+const mk = d => ({ id: "p" + Date.now().toString(36), ts: Date.now(), name: d.name.trim().slice(0, 18) || "Player", av: A.ps.length % 6, base: d.lang === "en" ? "hi" : d.base, ui: d.base, lang: d.lang, xp: 0, goal: 30, days: {}, prog: {}, wk: week(), wx: 0, cups: [], n: { les: 0, perf: 0, best: 0, combo: 0, boss: 0, rush: 0 } });
+const pr = (p = P(), l = p.lang) => p.prog[l] ??= { st: {}, srs: {} };
+const streak = p => { let n = 0, k = p.days[day()] ? 0 : -1; while (p.days[plus(k)]) { n++; k--; } return n; };
+const roll = p => { if (p.wk === week()) return; const place = 1 + BOTS.filter(b => A.bots && botXp(b, 1) > p.wx).length; if (p.wx > 0 && A.bots && place <= 3) p.cups.push([p.wk, place]); p.wk = week(); p.wx = 0; };
+let tmr, busy = false, again = false;
+const save = () => { A.ts = Date.now(); const p = P(); if (p) p.ts = A.ts; try { localStorage.setItem(KEY, JSON.stringify(A)); } catch {} clearTimeout(tmr); tmr = setTimeout(push, 900); };
+const push = async () => { if (!cloudOk) return; if (busy) { again = true; return; } busy = true;
+  try { await cloud.doc("data/users/" + uid + "/save").set(JSON.parse(JSON.stringify(A))); synced = true; await cloud.doc("board/" + uid).set({ ps: A.ps.map(p => ({ name: p.name, av: p.av, xp: p.xp, wk: p.wk, wx: p.wx, lang: p.lang })) }); } catch {}
+  busy = false; if (again) { again = false; push(); } };
+const merge = c => { const del = [...new Set([...(A.del || []), ...(c.del || [])])], m = {}; [...(c.ps || []), ...A.ps].forEach(p => { if (!del.includes(p.id) && (!m[p.id] || p.ts > m[p.id].ts)) m[p.id] = p; }); const n = c.ts > A.ts ? c : A; A = { ...A, sound: n.sound, bots: n.bots, cur: m[n.cur] ? n.cur : Object.keys(m)[0] || null, fr: Object.values([...(c.fr || []), ...(A.fr || [])].reduce((o, f) => { if (!o[f.id] || f.at > o[f.id].at) o[f.id] = f; return o; }, {})), del, ps: Object.values(m) }; };
+const link = async () => { try {
+  const user = await window.claude?.use?.("user"), db = await window.claude?.use?.("db"); if (!db || !user) return;
+  uid = await user.id(); if (!uid) return; cloud = db;
+  const s = await db.doc("data/users/" + uid + "/save").get();
+  if (s.metadata?.fromCache && !s.exists) return;
+  if (s.exists) merge(JSON.parse(JSON.stringify(s.data())));
+  cloudOk = true; if (A.ps.length) save(); if (!busyView() && document.activeElement?.tagName !== "INPUT") render();
+  db.collection("board").onSnapshot(r => { others = r.docs.filter(d => d.id !== uid).flatMap(d => { const v = d.data(); return Array.isArray(v.ps) ? v.ps : []; }); if (view === "ranks" && !busyView()) render(); }, () => {});
+} catch {} };
+
+/* ---------- sound ---------- */
+let ac, tts = null, mute = false;
+window.claude?.use?.("tts").then(t => { tts = t; }).catch(() => {});
+const voice = c => { const v = window.speechSynthesis?.getVoices?.() || []; return v.find(x => x.lang.replace("_", "-") === c) || v.find(x => x.lang.slice(0, 2) === c.slice(0, 2)); };
+voice("en-US");
+const canHear = () => !mute && !!(tts || voice(LANGS[P().lang].code));
+const speak = async (text, slow, who) => { const c = LANGS[P().lang].code, all = (window.speechSynthesis?.getVoices?.() || []).filter(x => x.lang.slice(0, 2) === c.slice(0, 2)), v = voice(c), pace = (P().lang === "en" ? .95 : .9);
+  if (v) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text), o = who === "B" && all.find(x => x !== v && x.lang.slice(0, 5) === v.lang.slice(0, 5)); u.voice = o || v; u.lang = u.voice.lang; u.rate = slow ? .65 : pace; if (who === "B" && !o) u.pitch = .7; return new Promise(res => { u.onend = u.onerror = res; setTimeout(res, 2500 + text.length * 170); speechSynthesis.speak(u); }); }
+  if (tts) try { await tts.speak(text, { language: c, rate: slow ? .7 : pace, ...(who ? { voice: who === "B" ? "buttery" : "glassy" } : {}) }); } catch (e) { if (e?.code === "not_granted") { tts = null; toast("Voice is turned off, so lessons continue without audio."); } }
+  else toast("This device has no voice for this language."); };
+const beep = (...f) => { if (!A.sound) return; try { ac ??= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); f.forEach((h, i) => { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .09; o.type = "triangle"; o.frequency.value = h; g.gain.setValueAtTime(.13, t); g.gain.exponentialRampToValueAtTime(.001, t + .16); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .17); }); } catch {} };
+const good = () => beep(660, 880), bad = () => beep(220, 180), win = () => beep(523, 659, 784, 1047);
+let tt; const toast = m => { toastEl.textContent = m; toastEl.hidden = false; clearTimeout(tt); tt = setTimeout(() => toastEl.hidden = true, 2800); };
+const t = k => TX[k][P()?.base === "hi" ? 1 : 0];
+const sayBtn = (txt, c = "") => `<button class="say ${c}" data-a="say" data-v="${esc(txt)}" aria-label="Listen">${I.say}</button>`;
+
+/* ---------- building lessons ---------- */
+const PROPER = ["I","I'm","I'd","I'll","I've","Maya","Sharma","Thursday","Friday","Ana","India","India.","Inde","Índia","English","Monday","Sunday"];
+const toks = s => s.split(" ").map(w => w.replace(/[.,!?¿¡]/g, "")).filter(Boolean).map((w, i) => i || PROPER.includes(w) ? w : w[0].toLowerCase() + w.slice(1));
+const wordsOf = u => W.filter(w => w.u === u), sentsOf = u => S.filter(s => s.u === u && s[P().lang]), units = () => P().lang === "en" ? UNITS : UNITS.slice(0, BASE_UNITS), ORD = () => P().lang === "en" ? [0, 1, 2, 4, 3] : [0, 1, 2, 3];
+const pick = (id, pool, n = 3) => { const p = P(), a = W[id], out = [a]; for (const w of shuf(pool)) if (out.length <= n && out.every(o => norm(o[p.lang]) !== norm(w[p.lang]) && o[p.base] !== w[p.base])) out.push(w); return shuf(out.map(w => w.id)); };
+const near = id => wordsOf(W[id].u);
+const X = {
+  new: w => ({ t: "new", w }), news: s => ({ t: "news", s }), mean: w => ({ t: "mean", w, o: pick(w, near(w)) }), word: w => ({ t: "word", w, o: pick(w, near(w)) }),
+  hear: w => canHear() ? { t: "hear", w, o: pick(w, near(w)) } : X.word(w), type: w => ({ t: "type", w }),
+  match: ws => { const seen = [], ids = ws.filter(i => { const k = norm(W[i][P().lang]); return !seen.includes(k) && seen.push(k); }); return { t: "match", l: shuf(ids), r: shuf(ids), ok: [] }; },
+  build: s => { const l = P().lang, mine = toks(S[s][l]), has = mine.map(norm), ex = shuf(sentsOf(S[s].u).filter(x => x.id !== s).flatMap(x => toks(x[l]))).filter((w, i, a) => !has.includes(norm(w)) && a.findIndex(z => norm(z) === norm(w)) === i).slice(0, 3); return { t: "build", s, tiles: shuf([...mine, ...ex]) }; },
+  defn: w => ({ t: "defn", w, o: pick(w, near(w)) }), say: s => ({ t: "say", s }), dict: s => canHear() ? { t: "dict", s } : X.build(s),
+  hbuild: s => canHear() ? { ...X.build(s), t: "hbuild" } : X.build(s),
+  gap: s => { const l = P().lang, mine = toks(S[s][l]); let k = mine.length > 1 ? 1 : 0; mine.forEach((w, i) => { if (i && w.length > mine[k].length) k = i; }); const a = mine[k], o = [a]; shuf(sentsOf(S[s].u).flatMap(x => toks(x[l]))).sort((x, y) => (y.length > 3) - (x.length > 3)).forEach(w => { if (o.length < 4 && !o.some(z => norm(z) === norm(w)) && !mine.some(z => norm(z) === norm(w))) o.push(w); }); return { t: "gap", s, k, a, o: shuf(o) }; }
+};
+const make = (u, n) => { const en = P().lang === "en", srs = pr().srs, ids = wordsOf(u).map(w => w.id), ss = sentsOf(u).map(s => s.id), out = [];
+  if (n < 2) { const ws = ids.slice(n * 5, n * 5 + 5); ws.forEach((w, i) => { if (!(srs["w" + w]?.b >= 2)) out.push(X.new(w)); if (i) out.push(i % 2 ? X.mean(ws[i - 1]) : X.hear(ws[i - 1])); }); out.push(X.mean(ws[4]), X.match(ws)); const r = shuf(ws); out.push(X.word(r[0]), X.hear(r[1]), X.type(r[2]), W[r[3]].def ? X.defn(r[3]) : X.word(r[3]), X.type(r[4])); if (W[r[0]].def) out.push(X.defn(r[1])); }
+  else if (n === 4) { const z = ss.slice(6); z.forEach(s => { if (!(srs["s" + s]?.b >= 2)) out.push(X.news(s)); out.push(X.say(s)); }); shuf(z).forEach((s, i) => out.push(i % 2 ? X.build(s) : X.dict(s))); shuf(ss.slice(0, 6)).slice(0, 2).forEach(s => out.push(X.say(s))); }
+  else if (n === 2) { ss.length = 6; ss.forEach((s, i) => { if (!(srs["s" + s]?.b >= 2)) out.push(X.news(s)); out.push(i % 2 ? X.build(s) : X.gap(s)); }); shuf(ss).slice(0, 4).forEach((s, i) => out.push(i % 2 ? X.build(s) : X.hbuild(s))); }
+  else { const r = shuf(ids), z = shuf(ss); out.push(X.mean(r[0]), X.hear(r[1]), X.type(r[2]), X.build(z[0]), X.match(r.slice(3, 8)), X.word(r[8]), X.gap(z[1]), X.type(r[9]), X.hbuild(z[2]), X.build(z[3]), X.type(r[3]), X.build(z[4])); if (en) out.push(X.dict(z[5]), X.say(z[6]), X.say(z[7])); if (W[r[0]].def) out.push(X.defn(r[1]), X.defn(r[4])); }
+  return out; };
+const due = () => { const s = pr().srs, d = day(); return Object.keys(s).filter(k => s[k].d <= d).sort((a, b) => s[a].b - s[b].b); };
+const review = () => { const ks = due(); if (ks.length < 5) Object.entries(pr().srs).sort((a, b) => a[1].b - b[1].b).forEach(([k]) => { if (ks.length < 8 && !ks.includes(k)) ks.push(k); }); return shuf(ks.slice(0, 10)).map((k, i) => { const id = +k.slice(1); return k[0] === "s" ? P().lang === "en" && i % 3 ? (i % 3 === 1 ? X.say(id) : X.dict(id)) : (i % 2 ? X.build(id) : X.gap(id)) : [X.mean, X.type, X.hear, X.word][i % 4](id); }); };
+const begin = (kind, u, n) => { L = { kind, u, n, lang: P().lang, it: kind === "rev" ? review() : make(u, n), i: 0, first: 0, right: 0, combo: 0, top: 0, xp: 0, res: null, pick: [], sel: null }; if (!L.it.length) { L = null; return toast("Finish a lesson first, then come back to review."); } L.tot = L.it.filter(x => !/^new/.test(x.t)).length; render(); auto(); };
+const auto = () => { const x = L?.it[L.i]; if (!x) return; if (x.t === "new" || x.t === "hear") canHear() && speak(W[x.w][L.lang]); micBase = ""; if (["news", "hbuild", "dict", "say"].includes(x.t)) canHear() && speak(S[x.s][L.lang]); $("#ans")?.focus(); };
+const BOX = [0, 1, 3, 7, 16, 35];
+const grade = (k, ok) => { const s = pr().srs, r = s[k] || { b: 0, d: day() }; r.b = ok ? Math.min(5, r.b + (s[k] && r.d > day() ? 0 : 1)) : 0; r.d = plus(BOX[r.b]); s[k] = r; };
+const ALT = { en: { goodbye: ["bye"], hello: ["hi"], film: ["movie"], sick: ["ill"], "thank you": ["thanks"], phone: ["telephone"] }, es: { cansado: ["cansada"], enfermo: ["enferma"], bienvenido: ["bienvenida"], bus: [], medico: ["doctor"], nino: ["chico"], nina: ["chica"], coche: ["carro"] }, fr: { fatigue: ["fatiguee"], heureux: ["heureuse"], bienvenue: [], desole: ["desolee"], "au revoir": ["salut"], bonjour: ["salut"] }, pt: { obrigado: ["obrigada"], cansado: ["cansada"], "bem-vindo": ["bem-vinda"], ola: ["oi"], cachorro: ["cao"], remedio: ["medicamento"] } };
+const ART = { en: /^(the|a|an|to) /, es: /^(el|la|los|las|un|una) /, fr: /^(le |la |les |un |une |l')/, pt: /^(o|a|os|as|um|uma) / };
+const bare = (s, l) => norm(s).replace(ART[l], "");
+const off1 = (a, b) => { if (Math.abs(a.length - b.length) > 1) return false; let i = 0; while (i < a.length && a[i] === b[i]) i++; let j = 0; while (j < a.length - i && j < b.length - i && a[a.length - 1 - j] === b[b.length - 1 - j]) j++; return Math.max(a.length, b.length) - i - j <= 1; };
+const typed = (v, w, l) => { const a = bare(v, l), b = bare(w[l], l); if (!a) return 0; if (a === b || (ALT[l][b] || []).includes(a)) return v.trim().toLowerCase().normalize("NFC") === w[l].toLowerCase() || !/[^\x00-\x7f]/.test(w[l]) || v.normalize("NFD").match(/[\u0300-\u036f]/) ? 1 : 2; const same = W.some(o => o !== w && o[l] && bare(o[l], l) === a); return b.length >= 6 && !same && off1(a, b) ? 2 : 0; };
+const answer = (ok, note) => { const x = L.it[L.i], w = x.w != null ? W[x.w] : S[x.s]; L.res = { ok, note: note || "" };
+  if (!x.redo) { grade((x.w != null ? "w" : "s") + w.id, ok); if (ok) L.first++; }
+  if (ok) { L.combo++; L.top = Math.max(L.top, L.combo); L.xp += x.redo ? 1 : L.combo >= 5 ? 3 : 2; good(); } else { L.combo = 0; bad(); if (!(L.kind === "les" && L.n === 3) && !x.redo2) L.it.push({ ...x, redo: 1, redo2: x.redo }); }
+  save(); render(); if (canHear() && !["hear", "hbuild", "dict"].includes(x.t)) speak(w[L.lang]); };
+const step = () => { L.i++; L.res = null; L.pick = []; L.sel = null; L.typed = ""; if (L.i >= L.it.length) finish(); else { render(); auto(); } };
+const gain = xp => { const p = P(); roll(p); const r0 = rank(p.xp); p.xp += xp; p.wx += xp; p.days[day()] = (p.days[day()] || 0) + xp; p.n.best = Math.max(p.n.best, streak(p)); return rank(p.xp) > r0 ? RANKS[rank(p.xp)][0] : ""; };
+const badgeSet = () => BADGES.filter(b => b[2](P())).map(b => b[0]);
+const finish = () => { const p = P(), acc = L.tot ? L.first / L.tot : 1, had = badgeSet(), boss = L.kind === "les" && L.n === 3, pass = !boss || acc >= .8, st = acc >= .95 ? 3 : acc >= .75 ? 2 : 1;
+  L.end = { acc, pass, st }; if (pass) L.xp += boss ? 20 : 5; L.end.up = gain(L.xp);
+  if (pass) { p.n.les++; today().les++; if (acc === 1) p.n.perf++; if (boss) p.n.boss++; if (L.kind === "les") { const s = pr().st; s[L.u + "-" + L.n] = Math.max(s[L.u + "-" + L.n] || 0, st); if (boss) ORD().slice(0, -1).forEach(i => { s[L.u + "-" + i] ||= 1; }); } }
+  p.n.combo = Math.max(p.n.combo, L.top); L.end.bad = badgeSet().filter(b => !had.includes(b)); save(); render(); pass ? win() : bad(); };
+const nextUp = () => { const s = pr().st; for (let u = 0; u < units().length; u++) for (const n of ORD()) if (!s[u + "-" + n]) return [u, n]; return null; };
+const open = (u, n) => { const s = pr().st, o = ORD(), i = o.indexOf(n); return n === 3 || !!s[u + "-" + n] || (i ? !!s[u + "-" + o[i - 1]] : !u || !!s[(u - 1) + "-3"]); };
+
+/* ---------- lesson screen ---------- */
+const opt = (v, html, cls = "", dis = L?.res) => `<button class="o ${cls}" data-a="opt" data-v="${esc(v)}" ${dis ? "disabled" : ""}>${html}</button>`;
+const mark = (v, right) => L.res ? (v === right ? "ok" : v === L.sel ? "no" : "") : "";
+const lesson = () => { if (L.end) return ending(); const p = P(), l = L.lang, b = p.base, x = L.it[L.i], w = W[x.w], s = S[x.s]; let q = "", body = "", foot = "";
+  const head = k => `<h2>${x.redo && !L.res ? `<span class="soft sm">${t("retry")}</span><br>` : ""}${t(k)}</h2>`;
+  if (x.t === "new" || x.t === "news") { const o = w || s; q = `<h2>${w ? t("newword") : ""}</h2>`; body = `<div class="card">${w ? `<div class="pic">${w.pic}</div>` : bird(p.av).replace("<svg", '<svg width="96"')}<p class="big" lang="${l}">${esc(o[l])}</p><p style="font-size:22px" lang="${b}">${esc(o[b])}</p>${o.def ? `<p class="soft" lang="en">${esc(o.def)}</p>` : ""}${canHear() ? `<div class="row" style="justify-content:center;margin-top:16px">${sayBtn(o[l])}<button class="o" style="min-height:56px" data-a="slow" data-v="${esc(o[l])}">🐢</button></div>` : ""}</div>`; foot = `<div class="foot"><button class="btn" data-a="step">${t("got")}</button></div>`; }
+  else if (x.t === "mean") { q = head("pickmean"); body = `<div class="row">${canHear() ? sayBtn(w[l]) : ""}<p class="big" lang="${l}">${esc(w[l])}</p></div><div class="opts two">${x.o.map(i => opt(i, `<span style="font-size:42px;display:block">${W[i].pic}</span><span lang="${b}">${esc(W[i][b])}</span>`, mark(i, x.w))).join("")}</div>`; }
+  else if (x.t === "word") { q = head("pickword"); body = `<div><div class="pic">${w.pic}</div><p class="big" style="text-align:center" lang="${b}">${esc(w[b])}</p></div><div class="opts">${x.o.map(i => opt(i, `<span lang="${l}">${esc(W[i][l])}</span>`, mark(i, x.w))).join("")}</div>`; }
+  else if (x.t === "hear") { q = head("hear"); body = `${sayBtn(w[l], "huge")}<div class="opts">${x.o.map(i => opt(i, `<span lang="${l}">${esc(W[i][l])}</span>`, mark(i, x.w))).join("")}</div>${L.res ? "" : `<button class="soft" data-a="nolisten">${t("nolisten")}</button>`}`; }
+  else if (x.t === "defn") { q = head("defn"); body = `<p class="big" style="font-size:27px" lang="en">${esc(w.def)}</p><div class="opts two">${x.o.map(i => opt(i, `<span style="font-size:36px;display:block">${W[i].pic}</span>${esc(W[i][l])}`, mark(i, x.w))).join("")}</div>`; }
+  else if (x.t === "say" || x.t === "dict") { const sp = x.t === "say"; q = head(x.t); body = `<div class="row">${canHear() ? sayBtn(s[l]) + `<button class="o" style="min-height:56px" data-a="slow" data-v="${esc(s[l])}" aria-label="Listen slowly">🐢</button>` : ""}</div>${sp ? `<p class="big" lang="${l}">${esc(s[l])}</p><p class="soft" lang="${b}">${esc(s[b])}</p>` : ""}<form id="tf" class="g"><div class="row"><input class="f" id="ans" lang="${l}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${t(x.t)}" value="${esc(L.typed || "")}" ${L.res ? "disabled" : ""}>${sp && !L.res ? mic() : ""}</div>${sp && !L.res ? micTip() : ""}</form>${L.res ? "" : `<button class="soft" data-a="${sp ? "nospeak" : "nolisten"}">${t(sp ? "nospeak" : "nolisten")}</button>`}`; if (!L.res) foot = `<div class="foot"><button class="btn" data-a="check">${t("check")}</button></div>`; }
+  else if (x.t === "gap") { q = head("gap"); const tk = toks(s[l]); body = `<p style="font-size:20px" class="soft" lang="${b}">${esc(s[b])}</p><p class="big" lang="${l}">${tk.map((z, i) => i === x.k ? `<span style="border-bottom:4px solid var(--c);padding:0 6px">${L.res ? esc(x.a) : "&nbsp;".repeat(8)}</span>` : esc(z)).join(" ")}</p><div class="opts two">${x.o.map(v => opt(v, esc(v), mark(v, x.a))).join("")}</div>`; }
+  else if (x.t === "type") { q = head("type"); body = `<div><div class="pic">${w.pic}</div><p class="big" style="text-align:center" lang="${b}">${esc(w[b])}</p></div><form id="tf" class="g"><input class="f" id="ans" lang="${l}" aria-label="${esc(LANGS[l].n)}" placeholder="${esc(LANGS[l].own)}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(L.typed || "")}" ${L.res ? "disabled" : ""}><div class="keys">${L.res ? "" : [...LANGS[l].keys].map(k => `<button type="button" data-a="key" data-v="${k}">${k}</button>`).join("")}</div></form>`; if (!L.res) foot = `<div class="foot"><button class="btn" data-a="check">${t("check")}</button></div>`; }
+  else if (x.t === "build" || x.t === "hbuild") { const hb = x.t === "hbuild"; q = head(hb ? "hbuild" : "build"); body = `${hb ? `<div class="row">${sayBtn(s[l])}<button class="o" style="min-height:56px" data-a="slow" data-v="${esc(s[l])}" aria-label="Listen slowly">🐢</button>${L.res ? "" : `<button class="soft" data-a="nolisten">${t("nolisten")}</button>`}</div>` : `<p style="font-size:23px;font-weight:700;line-height:1.25" lang="${b}">${esc(s[b])}</p>`}<div class="ln" lang="${l}">${L.pick.map(i => `<button class="o" data-a="unpick" data-v="${i}" ${L.res ? "disabled" : ""}>${esc(x.tiles[i])}</button>`).join("")}</div><div class="tiles" lang="${l}">${x.tiles.map((z, i) => `<button class="o ${L.pick.includes(i) ? "used" : ""}" data-a="tile" data-v="${i}" ${L.res || L.pick.includes(i) ? "disabled" : ""}>${esc(z)}</button>`).join("")}</div>`; if (!L.res) foot = `<div class="foot"><button class="btn" data-a="check" ${L.pick.length ? "" : "disabled"}>${t("check")}</button></div>`; }
+  else if (x.t === "match") { q = head("match"); const col = (k, lg) => x[k].map(i => `<button class="o ${x.ok.includes(i) ? "gone" : L.sel === k + i ? "sel" : L.bad?.includes(k + i) ? "no" : ""}" data-a="pair" data-v="${k + i}" lang="${lg}">${k === "r" ? W[i].pic + " " : ""}${esc(W[i][lg])}</button>`).join(""); body = `<div class="opts two" style="margin-block:auto"><div class="g">${col("l", l)}</div><div class="g">${col("r", b)}</div></div>`; }
+  if (L.res && x.t !== "match") { const o = w || s; foot = `<div class="foot ${L.res.ok ? "ok" : "no"}" role="status"><h3>${L.res.ok ? t("right") + (L.combo >= 3 ? ` ${L.combo} in a row` : "") : t("wrong")}</h3>${L.res.ok && !L.res.note && !["hbuild", "hear", "dict", "defn"].includes(x.t) ? "" : `<p style="font-size:20px;font-weight:700" lang="${l}">${esc(o[l])}</p>`}${["hbuild", "hear", "dict"].includes(x.t) || !L.res.ok ? `<p lang="${b}">${esc(o[b])}</p>` : ""}${L.res.note ? `<p>${esc(L.res.note)}</p>` : ""}<button class="btn" data-a="step">${t("next")}</button></div>`; }
+  return `<div class="les"><div class="top"><button class="x" data-a="quit" aria-label="${t("quit")}">×</button><div class="bar"><i style="width:${L.i / L.it.length * 100}%"></i></div><b style="min-width:52px;text-align:right">${L.xp} XP</b></div><div class="body">${q}${body}</div>${foot}</div>`; };
+const conf = () => Array.from({ length: 26 }, (_, i) => `<i class="conf" style="left:${i * 3.9}%;animation-delay:${(i * 37 % 11) / 9}s;background:${["#f0362f","#ffc918","#1757e8","#0a9a5b"][i % 4]}"></i>`).join("");
+const ending = () => { const e = L.end, p = P(); return `<div class="les" style="position:relative;overflow:hidden">${e.pass ? conf() : ""}<div class="body" style="justify-content:center;text-align:center;align-items:center">${bird(p.av).replace("<svg", '<svg width="120"')}<h1>${e.pass ? (e.acc === 1 ? "Perfect!" : "Lesson done!") : "So close!"}</h1>${e.pass ? `<div class="stars" aria-label="${e.st} of 3 stars">${[1, 2, 3].map(i => i <= e.st ? `<b style="animation-delay:${i * .2}s">★</b>` : "★").join("")}</div>` : `<p>A challenge needs 80% to pass. You got ${Math.round(e.acc * 100)}%.</p>`}<p style="font-size:23px;font-weight:800">+${L.xp} XP, ${Math.round(e.acc * 100)}% right first time</p><p class="soft">Best run: ${L.top} in a row. Streak: ${streak(p)} ${streak(p) === 1 ? "day" : "days"}.</p>${e.up ? `<p class="tip"><b>New rank: ${e.up}</b></p>` : ""}${e.bad.map(b => `<p class="tip"><b>Badge earned: ${b}</b></p>`).join("")}</div><div class="foot g">${e.pass ? "" : `<button class="btn" data-a="redo">${t("again")}</button>`}<button class="btn ${e.pass ? "" : "ghost"}" data-a="close">${t("done")}</button></div></div>`; };
+
+/* ---------- English: stories, speaking and conversation ---------- */
+let dic = null, listening = false, micBase = "", ask = null;
+window.claude?.use?.("sample").then(s => { ask = s; if (view === "talk" && !busyView()) render(); }).catch(() => {});
+window.claude?.use?.("dictation").then(d => { if (!d) return; dic = d;
+  const put = (v, keep) => { const e = $("#ans") || $("#ci"); if (!e) return; e.value = (micBase + " " + v).trim(); if (keep) micBase = e.value; e.dispatchEvent(new Event("input", { bubbles: true })); };
+  d.onPartial(r => put(r.text)); d.onFinal(r => put(r.text, 1)); d.onState(r => { listening = r.state === "listening"; const b = $(".mic"); if (b) { b.classList.toggle("on", listening); b.setAttribute("aria-pressed", listening); } });
+  if (!busyView() || L?.it[L.i]?.t === "say") render(); }).catch(() => {});
+const busyView = () => L || G || T || C;
+const hush = () => { try { window.speechSynthesis?.cancel(); tts?.stop?.(); } catch {} };
+const two = (en, hi) => P()?.base === "hi" ? hi : en;
+const mic = () => dic ? `<button type="button" class="say mic ${listening ? "on" : ""}" data-a="mic" aria-pressed="${listening}" aria-label="Speak">${ic('<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/>')}</button>` : "";
+const micTip = () => dic ? "" : `<p class="soft sm">${two("To speak, tap the box, then the microphone key on your phone's keyboard.", "बोलने के लिए बॉक्स पर टैप करें, फिर फ़ोन के कीबोर्ड पर माइक वाला बटन दबाएँ। कीबोर्ड की भाषा English रखें।")}</p>`;
+/* Compare what was said or typed with the target: contractions and digits count as equal */
+const NUM = { 0:"zero",1:"one",2:"two",3:"three",4:"four",5:"five",6:"six",7:"seven",8:"eight",9:"nine",10:"ten",20:"twenty",30:"thirty" };
+const expand = s => norm(s).replace(/[;:"“”—-]/g, " ").replace(/\b(can't|cannot)\b/g, "can not").replace(/\bwon't\b/g, "will not").replace(/n't\b/g, " not").replace(/\blet's\b/g, "let us").replace(/'m\b/g, " am").replace(/'re\b/g, " are").replace(/'ve\b/g, " have").replace(/'ll\b/g, " will").replace(/'d\b/g, " would").replace(/'s\b/g, " is").replace(/\bgonna\b/g, "going to").replace(/\b\d+\b/g, n => NUM[n] || n).split(/\s+/).filter(Boolean);
+const heard = (said, want) => { const a = expand(said), b = expand(want), m = Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill(0)); for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) m[i][j] = a[i - 1] === b[j - 1] ? m[i - 1][j - 1] + 1 : Math.max(m[i - 1][j], m[i][j - 1]); let i = a.length, j = b.length; const miss = []; while (j) { if (i && a[i - 1] === b[j - 1]) { i--; j--; } else if (i && m[i - 1][j] >= m[i][j - 1]) i--; else { miss.unshift(b[j - 1]); j--; } } return { s: m[a.length][b.length] / Math.max(a.length, b.length, 1), miss }; };
+const today = () => { const p = P(); if (p.pl?.d !== day()) p.pl = { d: day(), les: 0, sto: 0, talk: 0 }; return p.pl; };
+const sto = () => pr().sto ||= {};
+
+const talk = () => { const p = P(), pl = today(), n = p.n, st = sto(), done = Object.keys(st).length, bars = [[two("Words met", "शब्द"), Object.keys(pr().srs).filter(k => k[0] === "w").length, W.length], [two("Stories understood", "कहानियाँ समझीं"), done, STORIES.length], [two("Lines spoken", "बोले गए वाक्य"), n.say || 0, 500], [two("Conversations", "बातचीत"), n.chat || 0, 50]];
+  return `<div class="in g" style="gap:26px"><div class="g"><h1>${two("Speak and understand", "बोलें और समझें")}</h1><div class="g" style="gap:8px">${bars.map(([l, v, m]) => `<div><div class="row sp sm"><b>${l}</b><span>${v} / ${m}</span></div><div class="bar"><i style="width:${Math.min(100, v / m * 100)}%"></i></div></div>`).join("")}</div></div>
+<div class="tip g" style="margin:0;gap:6px"><h3>${two("Today's 20 minutes", "आज के 20 मिनट")}</h3>${[["les", two("One lesson", "एक पाठ")], ["sto", two("One story", "एक कहानी")], ["talk", two("One conversation or role play", "एक बातचीत या रोल प्ले")]].map(([k, l]) => `<div class="row"><b style="width:22px;font-size:20px">${pl[k] ? "✓" : "○"}</b>${l}</div>`).join("")}</div>
+<div class="g"><h2>${two("Listen to a story", "कहानी सुनें")}</h2><p class="soft">${two("Listen, answer, then play one of the parts yourself.", "सुनें, सवालों के जवाब दें, फिर एक किरदार ख़ुद बोलें।")}</p>${LEVELS.map((lv, k) => `<h3 class="soft">${lv[p.base === "hi" ? 1 : 0]}</h3><div class="scn">${STORIES.map((s, i) => s.lv !== k ? "" : `<button data-a="story" data-v="${i}"><span class="em">${s.pic}</span><b>${s.name[0]}</b><small lang="hi">${s.name[1]}</small><small>${st[i] != null ? `★ ${st[i]} / ${s.qs.length}` : two("New", "नई")}</small></button>`).join("")}</div>`).join("")}</div>
+<div class="g"><h2>${two("Talk with Claude", "Claude से बात करें")}</h2>${ask ? `<p class="soft">${two("A real, open conversation. Your mistakes are corrected gently. It uses your own Claude limits.", "खुली, असली बातचीत। ग़लतियाँ प्यार से सुधारी जाती हैं। इसमें आपकी अपनी Claude सीमा ख़र्च होती है।")}</p><div class="scn">${SCENES.map((s, i) => `<button data-a="chat" data-v="${i}"><span class="em">${s[1]}</span><b>${s[2]}</b><small lang="hi">${s[3]}</small><small>${LEVELS[s[0]][p.base === "hi" ? 1 : 0]}</small></button>`).join("")}</div>` : `<p>${two("Open conversations need the Claude version of Macaw.", "खुली बातचीत Macaw के Claude वाले संस्करण में मिलती है।") + ` <a href="https://claude.ai/artifact/CJAhd5czab9rXdFzRKwP1u" target="_blank" rel="noopener" style="color:inherit;font-weight:800">${two("Open it", "खोलें")}</a>`}</p>`}</div></div>`; };
+
+/* Story player */
+let run = 0;
+const playStory = async from => { const me = ++run, s = STORIES[T.id]; for (let i = from; i < s.lines.length; i++) { if (!T || run !== me) return; T.now = i; T.far = Math.max(T.far, i); paintLine(); await speak(s.lines[i][1], T.slow, s.lines[i][0]); if (run !== me) return; await new Promise(r => setTimeout(r, 250)); } if (T && run === me) { T.now = -1; T.heard = 1; render(); } };
+const paintLine = () => { document.querySelectorAll(".bub").forEach((e, i) => { e.classList.toggle("now", i === T.now); if (i === T.now) e.scrollIntoView({ block: "nearest" }); }); };
+const story = () => { const s = STORIES[T.id], p = P(), hear = canHear(); let body = "", foot = "", pg = 0;
+  if (T.ph === "hear") { const show = T.txt || !hear; pg = .1; body = `<h2>${s.pic} ${s.name[0]}</h2><p class="soft">${hear ? two("Listen once without reading. Then show the words if you need them.", "पहली बार बिना पढ़े सुनें। ज़रूरत हो तो फिर शब्द दिखाएँ।") : two("Read the story.", "कहानी पढ़ें।")}</p><div class="row" style="flex-wrap:wrap">${hear ? `<button class="say" data-a="splay" aria-label="Play">${I.say}</button><button class="o" data-a="sslow" aria-pressed="${!!T.slow}">🐢 ${T.slow ? two("Slow", "धीमा") : two("Normal", "सामान्य")}</button><button class="o" data-a="stxt">${show ? two("Hide words", "शब्द छिपाएँ") : two("Show words", "शब्द दिखाएँ")}</button>` : ""}<button class="o" data-a="shi">${T.hi ? "हिंदी छिपाएँ" : "हिंदी दिखाएँ"}</button></div><div class="g">${s.lines.map(([w, e, h], i) => `<button class="bub ${w} ${T.now === i ? "now" : ""}" data-a="sline" data-v="${i}"><small>${s.who[w === "A" ? 0 : 1]}</small>${show ? `<span lang="en">${esc(e)}</span>` : `<span class="soft">• • • • •</span>`}${T.hi ? `<span class="soft" lang="hi" style="display:block">${esc(h)}</span>` : ""}</button>`).join("")}</div>`; foot = `<div class="foot"><button class="btn" data-a="squiz">${two("Answer the questions", "सवालों के जवाब दें")}</button></div>`; }
+  if (T.ph === "quiz") { const q = s.qs[T.qi]; pg = (T.qi + 1) / (s.qs.length + 1); body = `<h2>${esc(q[0])}</h2><div class="opts">${T.o.map(v => `<button class="o ${T.sel ? v === q[1] ? "ok" : v === T.sel ? "no" : "" : ""}" data-a="sans" data-v="${esc(v)}" ${T.sel ? "disabled" : ""}>${esc(v)}</button>`).join("")}</div>${hear ? `<button class="soft" data-a="splay">${two("Play the story again", "कहानी फिर सुनें")}</button>` : ""}`; if (T.sel) foot = `<div class="foot ${T.sel === q[1] ? "ok" : "no"}" role="status"><h3>${T.sel === q[1] ? t("right") : t("wrong")}</h3>${T.sel === q[1] ? "" : `<p>${esc(q[1])}</p>`}<button class="btn" data-a="snext">${t("next")}</button></div>`; }
+  if (T.ph === "role") { const [w, e, h] = s.lines[T.r], mine = w === "B"; pg = T.r / s.lines.length; body = `<h2>${two("You are", "आप हैं")} ${s.who[1]}</h2><div class="g">${s.lines.slice(Math.max(0, T.r - 2), T.r).map(([a, b]) => `<div class="bub ${a}"><small>${s.who[a === "A" ? 0 : 1]}</small><span>${esc(b)}</span></div>`).join("")}${mine ? `<div class="bub B now"><small>${s.who[1]}</small><span lang="hi">${esc(h)}</span>${T.show || T.res ? `<b style="display:block">${esc(e)}</b>` : ""}</div>` : `<div class="bub A now"><small>${s.who[0]}</small><span>${esc(e)}</span></div>`}</div>${mine && !T.res ? `<div class="row"><input class="f" id="ans" lang="en" autocomplete="off" aria-label="Your line" placeholder="${two("Say this in English", "इसे अंग्रेज़ी में बोलें")}" value="${esc(T.v || "")}">${mic()}</div>${micTip()}${T.show ? "" : `<button class="soft" data-a="rshow">${two("Show me the line", "वाक्य दिखाएँ")}</button>`}` : ""}`; foot = !mine ? `<div class="foot"><button class="btn" data-a="rnext">${t("next")}</button></div>` : T.res ? `<div class="foot ${T.res.ok ? "ok" : "no"}" role="status"><h3>${T.res.ok ? t("right") : two("Close. Say it once more aloud.", "क़रीब है। एक बार और ज़ोर से बोलें।")}</h3>${T.res.miss.length ? `<p>${two("Missed:", "छूटे शब्द:")} ${esc(T.res.miss.join(", "))}</p>` : ""}<button class="btn" data-a="rnext">${t("next")}</button></div>` : `<div class="foot"><button class="btn" data-a="rcheck">${t("check")}</button></div>`; }
+  if (T.ph === "end") { pg = 1; body = `<div style="margin:auto;text-align:center" class="g">${bird(p.av).replace("<svg", '<svg width="120" style="margin:auto"')}<h1>${T.role ? two("Well spoken!", "बहुत अच्छा बोले!") : `${T.ok} / ${s.qs.length}`}</h1><p style="font-size:23px;font-weight:800">+${T.xp} XP</p>${T.up ? `<p class="tip"><b>New rank: ${T.up}</b></p>` : ""}</div>`; foot = `<div class="foot g"><button class="btn" data-a="srole">${T.role ? two("Play the part again", "फिर से बोलें") : two("Now speak a part", "अब एक किरदार बोलें")}</button><button class="btn ghost" data-a="sclose">${t("done")}</button></div>`; }
+  return `<div class="les"><div class="top"><button class="x" data-a="sclose" aria-label="Leave story">×</button><div class="bar"><i style="width:${pg * 100}%"></i></div></div><div class="body">${body}</div>${foot}</div>`; };
+const roleGo = () => { T.res = null; T.show = 0; T.v = ""; micBase = ""; const s = STORIES[T.id]; if (T.r >= s.lines.length) { T.role = 1; T.ph = "end"; T.xp = 10; today().talk++; T.up = gain(10); save(); win(); return render(); } render(); if (s.lines[T.r][0] === "A") canHear() && speak(s.lines[T.r][1], T.slow, "A"); };
+
+/* Conversation */
+const chatRules = s => `You are helping a Hindi-speaking learner practise spoken English through a role play. Play this part: ${s[2]} - you are ${s[4]}. The learner plays the other person.
+Learner level: ${["beginner (use very short, simple sentences and common words)", "elementary (simple everyday English)", "intermediate (natural everyday English)", "upper-intermediate (natural, fluent English with some idioms)"][s[0]]}.
+Rules: stay in the scene, reply in 1-2 short spoken sentences, and end with something that invites the learner to answer. Their text often comes from speech recognition, so ignore capitals, punctuation and likely mishearings. Correct only real grammar or word mistakes, at most the most useful one. Never invent personal facts about the learner. If they seem upset or ask for real help, leave the role play and answer kindly and honestly.
+Answer with JSON only: {"reply": string, "better": string (their last message in natural English, or "" if it was already fine), "why": string (one short, simple reason in Hindi, or "")}`;
+const history = () => C.m.map(x => ({ role: x.me ? "user" : "assistant", content: x.me ? x.t : JSON.stringify({ reply: x.t, better: "", why: "" }) }));
+const errText = e => e?.code === "not_granted" ? two("Claude is turned off for this page. You can still use stories and role plays.", "इस पेज के लिए Claude बंद है। आप कहानियाँ और रोल प्ले कर सकते हैं।") : e?.code === "rate_limited" ? two("You have reached your Claude limit for now. Try again later.", "अभी आपकी Claude सीमा पूरी हो गई है। बाद में कोशिश करें।") : two("No reply came through. Please try again.", "जवाब नहीं आया। कृपया फिर कोशिश करें।");
+const turn = async () => { const c = C, s = SCENES[c.id]; c.busy = 1; c.err = ""; render(); try {
+  const r = await ask.json([{ role: "user", content: chatRules(s) + "\n\nBegin the scene with your first line." }, ...history()], { cache: false });
+  if (C !== c) return; const text = String(r?.reply || "").trim(); if (!text) throw {}; const mine = c.m[c.m.length - 1]; if (mine?.me) { const b = String(r.better || "").trim(); if (b && expand(b).join(" ") !== expand(mine.t).join(" ")) { mine.b = b; mine.w = String(r.why || ""); } }
+  c.m.push({ t: text }); c.busy = 0; render(); if (canHear()) speak(text, 0, "A"); } catch (e) { if (C !== c) return; c.busy = 0; c.err = errText(e); render(); } };
+const send = () => { const e = $("#ci"), v = (e?.value || "").trim(); if (!v || C.busy) return; dic && listening && dic.stop?.(); micBase = ""; C.v = ""; C.hint = null; C.m.push({ me: 1, t: v.slice(0, 600) }); const p = P(); p.n.say = (p.n.say || 0) + 1; if (C.xp < 20) { C.xp += 2; gain(2); } save(); turn(); };
+const chat = () => { const s = SCENES[C.id], mine = C.m.filter(x => x.me).length; if (C.f) return `<div class="les"><div class="top"><button class="x" data-a="cclose" aria-label="Close">×</button><b>${two("Your feedback", "आपका फ़ीडबैक")}</b></div><div class="body"><h1>${two("Good talk!", "बढ़िया बातचीत!")}</h1><p style="font-weight:800;font-size:21px">+${C.xp} XP</p><div class="card" style="margin:0;text-align:left"><h3>${two("You did this well", "यह अच्छा किया")}</h3><p>${esc(C.f.good)}</p></div>${C.f.fixes.length ? `<div class="g"><h3>${two("Practise these", "इनका अभ्यास करें")}</h3>${C.f.fixes.map(x => `<div class="li"><span class="m"><span class="soft">${esc(x.said)}</span><br><b lang="en">${esc(x.better)}</b><br><span class="sm" lang="hi">${esc(x.why)}</span></span>${canHear() ? sayBtn(x.better, "mini") : ""}</div>`).join("")}</div>` : ""}${C.f.phrase ? `<p class="tip"><b>${two("Use this next time:", "अगली बार यह कहें:")}</b> ${esc(C.f.phrase)}</p>` : ""}</div><div class="foot"><button class="btn" data-a="cclose">${t("done")}</button></div></div>`;
+  return `<div class="les"><div class="top"><button class="x" data-a="cclose" aria-label="Leave conversation">×</button><b style="flex:1;line-height:1.15">${s[1]} ${s[2]}</b>${mine >= 3 ? `<button class="o" style="min-height:44px;padding:4px 12px" data-a="cend" ${C.busy ? "disabled" : ""}>${two("Finish", "समाप्त")}</button>` : ""}</div><div class="body" id="cb" style="justify-content:flex-start">${C.m.map((x, i) => x.me ? `<div class="bub B"><span lang="en">${esc(x.t)}</span></div>${x.b ? `<div class="fix"><b lang="en">${esc(x.b)}</b>${x.w ? `<br><span class="sm" lang="hi">${esc(x.w)}</span>` : ""}</div>` : ""}` : `<button class="bub A" data-a="csay" data-v="${i}"><span lang="en">${esc(x.t)}</span></button>`).join("")}${C.busy ? `<p class="soft" role="status">${two("Thinking…", "सोच रहे हैं…")}</p>` : ""}${C.err ? `<div class="fix" role="alert">${C.err} <button style="font-weight:800;text-decoration:underline" data-a="cretry">${t("again")}</button></div>` : ""}${C.hint ? `<div class="tip" style="margin:0"><b lang="en">${esc(C.hint.en)}</b><br><span lang="hi">${esc(C.hint.hi)}</span></div>` : ""}</div><form id="cf" class="foot g" style="gap:8px"><div class="row"><input class="f" id="ci" lang="en" autocomplete="off" maxlength="600" aria-label="Your reply" placeholder="${two("Speak or type in English", "अंग्रेज़ी में बोलें या लिखें")}" value="${esc(C.v || "")}">${mic()}<button class="btn" style="width:auto" ${C.busy ? "disabled" : ""}>${two("Send", "भेजें")}</button></div>${C.m.length < 3 ? micTip() : ""}${C.m.length && !C.busy ? `<button type="button" class="soft" data-a="chint">${two("I don't know what to say", "समझ नहीं आ रहा क्या कहूँ")}</button>` : ""}</form></div>`; };
+Object.assign(TX, { talk: ["Speak", "बोलें"], say: ["Say it aloud", "ज़ोर से बोलें"], dict: ["Write what you hear", "जो सुनें, वह लिखें"], defn: ["Which word means this?", "इसका मतलब किस शब्द से है?"], nospeak: ["I can't speak now", "अभी बोल नहीं सकते"], close: ["Almost. Listen for", "लगभग सही। इन शब्दों पर ध्यान दें"] });
+
+/* ---------- arcade ---------- */
+const pool = () => { const seen = Object.keys(pr().srs).filter(k => k[0] === "w").map(k => W[+k.slice(1)]); return seen.length >= 10 ? seen : wordsOf(0); };
+const letters = w => { const l = P().lang; return w[l].toLowerCase().replace(ART[l], ""); };
+const rushQ = () => { const w = shuf(pool())[0], alt = shuf(pool().filter(x => x[P().base] !== w[P().base] && norm(x[P().lang]) !== norm(w[P().lang])))[0], ok = Math.random() < .5; G.q = { w: w.id, m: ok ? w.id : alt.id, ok }; };
+const scrQ = () => { const c = pool().filter(w => /^\p{L}{3,9}$/u.test(letters(w))), w = shuf(c.filter(w => !G.used.includes(w.id)))[0] || shuf(c)[0]; G.used.push(w.id); let a = [...letters(w)], z = shuf(a); if (z.join("") === a.join("")) z.reverse(); G.q = { w: w.id, a: a.join(""), z, pick: [], res: null }; };
+let clock;
+const play = k => { G = { k, score: 0, combo: 0, over: false, used: [], n: 0 }; if (k === "rush") { G.end = Date.now() + 60000; rushQ(); clearInterval(clock); clock = setInterval(() => { if (G?.k !== "rush" || G.over) return clearInterval(clock); const s = Math.max(0, G.end - Date.now()), e = $("#tm"); if (e) { e.style.width = s / 600 + "%"; $("#ts").textContent = Math.ceil(s / 1000) + " s"; } if (!s) gameOver(); }, 200); } if (k === "mem") { const seen = [], c = shuf(pool()).filter(w => { const a = norm(w[P().lang]), b = w[P().base]; return !seen.includes(a) && !seen.includes(b) && seen.push(a, b); }).slice(0, 6); G.cards = shuf(c.flatMap(w => [[w.id, 0], [w.id, 1]])); G.up = []; G.ok = []; } if (k === "scr") scrQ(); render(); };
+const gameOver = () => { clearInterval(clock); const p = P(), had = badgeSet(); G.over = true; G.xp = G.k === "rush" ? Math.min(40, G.score) : G.k === "mem" ? Math.max(8, 34 - G.n) : G.score * 4; if (G.k === "rush") p.n.rush = Math.max(p.n.rush, G.score); G.upr = G.xp ? gain(G.xp) : ""; G.bad = badgeSet().filter(b => !had.includes(b)); save(); render(); win(); };
+const game = () => { const p = P(), l = p.lang, b = p.base; if (G.over) return `<div class="les" style="position:relative;overflow:hidden">${conf()}<div class="body" style="justify-content:center;align-items:center;text-align:center">${bird(p.av).replace("<svg", '<svg width="120"')}<h1>${G.k === "mem" ? `${G.n} turns` : `${G.score} right`}</h1><p style="font-size:23px;font-weight:800">+${G.xp} XP</p>${G.k === "rush" ? `<p class="soft">Your best: ${p.n.rush}</p>` : ""}${G.upr ? `<p class="tip"><b>New rank: ${G.upr}</b></p>` : ""}${G.bad.map(x => `<p class="tip"><b>Badge earned: ${x}</b></p>`).join("")}</div><div class="foot g"><button class="btn" data-a="play" data-v="${G.k}">Play again</button><button class="btn ghost" data-a="gclose">${t("done")}</button></div></div>`;
+  let body = "", foot = "", prog = "", side = G.score;
+  if (G.k === "rush") { const s = Math.max(0, G.end - Date.now()); prog = `<i id="tm" style="width:${s / 600}%"></i>`; side = `<span id="ts">${Math.ceil(s / 1000)} s</span>`; body = `<h2>Do they mean the same?</h2><div class="card"><p class="big" lang="${l}">${esc(W[G.q.w][l])}</p><div class="pic" style="font-size:72px">${W[G.q.m].pic}</div><p style="font-size:24px;font-weight:700" lang="${b}">${esc(W[G.q.m][b])}</p></div><p style="text-align:center;font-weight:800;font-size:22px">${G.score} right${G.combo > 2 ? `, ${G.combo} in a row` : ""}</p>`; foot = `<div class="foot row"><button class="btn" style="--c:#b3142b" data-a="rush" data-v="0">No</button><button class="btn" style="--c:#0a7a4b" data-a="rush" data-v="1">Yes</button></div>`; }
+  if (G.k === "mem") { prog = `<i style="width:${G.ok.length / 6 * 100}%"></i>`; side = G.n + " turns"; body = `<h2>Find the six pairs</h2><div class="mem">${G.cards.map(([i, s], k) => G.ok.includes(i) ? `<div class="o ok" style="display:grid;place-items:center;text-align:center">${s ? W[i].pic : esc(W[i][l])}</div>` : G.up.includes(k) ? `<div class="o sel" style="display:grid;place-items:center;text-align:center">${s ? `<span>${W[i].pic}<br>${esc(W[i][b])}</span>` : esc(W[i][l])}</div>` : `<button class="o back" data-a="flip" data-v="${k}" aria-label="Card ${k + 1}">${bird(p.av)}</button>`).join("")}</div>`; }
+  if (G.k === "scr") { const q = G.q, w = W[q.w]; prog = `<i style="width:${G.n / 8 * 100}%"></i>`; body = `<h2>Unscramble the word</h2><div class="card"><div class="pic">${w.pic}</div><p class="big" lang="${b}">${esc(w[b])}</p></div><div class="ln" style="justify-content:center">${q.pick.map(i => `<button class="o ${q.res == null ? "" : q.res ? "ok" : "no"}" data-a="unlet" data-v="${i}">${esc(q.z[i])}</button>`).join("")}</div>${q.res === false ? `<p style="text-align:center;font-size:21px;font-weight:700">${esc(w[l])}</p>` : ""}<div class="tiles">${q.z.map((c, i) => `<button class="o ${q.pick.includes(i) ? "used" : ""}" data-a="let" data-v="${i}" ${q.pick.includes(i) ? "disabled" : ""}>${esc(c)}</button>`).join("")}</div>`; if (q.res != null) foot = `<div class="foot"><button class="btn" data-a="scrnext">${t("next")}</button></div>`; }
+  return `<div class="les"><div class="top"><button class="x" data-a="gclose" aria-label="Leave game">×</button><div class="bar">${prog}</div><b style="min-width:58px;text-align:right">${side}</b></div><div class="body">${body}</div>${foot}</div>`; };
+
+/* ---------- main screens ---------- */
+const welcome = () => `<div class="hero" style="--c:${LANGS[draft.lang].col}">${scene(draft.lang)}${bird(A.ps.length % 6, "bird").replace('class="bird"', 'class="bird" style="bottom:14px"')}<div class="hin" style="min-height:350px"><h1>${LANGS[draft.lang].hi}! Which language shall we speak?</h1></div></div><div class="in g" style="gap:20px"><div class="langs">${Object.entries(LANGS).map(([k, v]) => `<button style="--k:${v.col}" data-a="dl" data-v="${k}" aria-pressed="${k === draft.lang}">${v.own}<small>${k === "en" ? "शुरू से धाराप्रवाह तक" : v.n + ", from zero"}</small></button>`).join("")}</div>${draft.lang === "en" ? `<p>30 इकाइयाँ, कहानियाँ और असली बातचीत, हिंदी में समझाई गई। <span class="soft">The full English course, taught through Hindi.</span></p>` : `<div class="g" style="gap:6px"><h3>Explain things to me in</h3><div class="seg">${[["en", "English"], ["hi", "हिंदी"]].map(([k, n]) => `<button data-a="db" data-v="${k}" aria-pressed="${k === draft.base}">${n}</button>`).join("")}</div></div>`}<div class="g" style="gap:6px"><label for="nm"><h3>Player name</h3></label><input class="f" id="nm" maxlength="18" autocomplete="off" value="${esc(draft.name)}" placeholder="Shown in the ranking"></div><button class="btn sun" data-a="go">Start learning</button>${adding ? `<button class="btn ghost" data-a="cancel">Cancel</button>` : ""}</div>`;
+const POS = () => P().lang === "en" ? [[11, 44], [30, 90], [50, 44], [70, 90], [89, 44]] : [[12, 46], [37, 90], [63, 46], [88, 90]];
+const path = a => a.map(([x, y], i) => { if (!i) return `M${x} ${y}`; const [m, n] = a[i - 1], h = (x + m) / 2; return `C${h} ${n} ${h} ${y} ${x} ${y}`; }).join("");
+const learn = () => { const p = P(), s = pr().st, n = nextUp(), r = rank(p.xp), td = p.days[day()] || 0, nx = RANKS[r + 1];
+  return `<div class="hero">${scene(p.lang)}${bird(p.av, "bird")}<div class="hin"><div class="pills"><button class="pill" data-a="langs">${LANGS[p.lang].own} ▾</button><span class="pill" style="color:#ffc918" aria-label="Streak">${I.fire}${streak(p)}</span><span class="pill">${I.bolt}${p.xp} XP</span></div><h1 style="margin-top:14px;font-size:34px">${LANGS[p.lang].hi}, ${esc(p.name)}!</h1><div style="margin-top:auto;background:#1b1838;border-radius:22px;padding:12px 16px 18px" class="g"><div class="row sp"><b style="flex:none">${td} of ${p.goal} XP today</b><span class="sm" style="text-align:right">${RANKS[r][0]}${nx ? `, ${nx[1] - p.xp} XP to ${nx[0]}` : ""}</span></div><div class="bar" style="background:#3d3970"><i style="width:${Math.min(100, td / p.goal * 100)}%"></i></div><button class="btn sun" data-a="node" data-v="${n ? n.join("-") : "0-3"}">${n ? `${t("start")}: ${UNITS[n[0]].name[p.base === "hi" ? 1 : 0]}` : "Replay a challenge"}</button></div></div></div>${units().map((u, k) => { const lv = p.lang === "en" && (!k || (u.lv || 0) !== (UNITS[k - 1].lv || 0)) ? `<div class="lv"><div class="in">${LEVELS[u.lv || 0][p.base === "hi" ? 1 : 0]}</div></div>` : ""; return `${lv}<section class="unit"><div class="in"><div class="row sp"><h2>${k + 1}. ${u.name[p.base === "hi" ? 1 : 0]}</h2><button class="soft" style="font-weight:700;flex:none" data-a="tip" data-v="${k}">${t("tip")}</button></div><div class="trail"><svg viewBox="0 0 100 148" preserveAspectRatio="none" aria-hidden="true"><path d="${path(POS())}" fill="none" stroke="var(--line)" stroke-width="12" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg>${POS().map(([x, y], j) => { const i = ORD()[j], st = s[k + "-" + i], op = open(k, i), now = n && n[0] === k && n[1] === i, lab = ["Words 1", "Words 2", "Sentences", "Challenge", "Speak"][i]; return `<button class="node ${op ? "" : "lock"} ${now ? "now" : ""} ${i === 3 ? "boss" : ""}" style="left:${x}%;top:${y}px" data-a="node" data-v="${k}-${i}" aria-label="Unit ${k + 1}, ${lab}${st ? `, ${st} stars` : op ? "" : ", locked"}"><span>${i === 3 ? I.crown : i === 2 ? I.talk : i === 4 ? ic('<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/>') : wordsOf(k)[i ? 6 : 0].pic}</span></button><span class="st" style="left:${x}%;top:${y}px" aria-hidden="true">${st ? `<b>${"★".repeat(st)}</b>${"★".repeat(3 - st)}` : ""}</span>`; }).join("")}</div></div></section>`; }).join("")}<div class="in soft sm">Already know some? Tap any crown. Pass its challenge and that whole unit counts as done.</div>`; };
+const GAMES = [["rush", "Word rush", "60 seconds. Does the word match its meaning?", "#d7263d", '<circle cx="50" cy="54" r="36" fill="#fff"/><path d="M50 54V30M50 54l16 10" stroke="#1b1838" stroke-width="7" stroke-linecap="round"/><path d="M42 6h16v10H42z" fill="#ffc918"/>'], ["mem", "Memory nest", "Flip twelve cards and find the six pairs.", "#2350d8", '<rect x="12" y="20" width="42" height="58" rx="8" fill="#ffc918" transform="rotate(-10 33 49)"/><rect x="44" y="22" width="42" height="58" rx="8" fill="#fff" transform="rotate(8 65 51)"/><path d="M65 62c-20-14-10-26 0-16 10-10 20 2 0 16z" fill="#f0362f"/>'], ["scr", "Letter flock", "Put eight scrambled words back in order.", "#00715f", '<g font-family="Baloo 2,sans-serif" font-weight="800" font-size="30" text-anchor="middle"><rect x="6" y="40" width="34" height="38" rx="8" fill="#fff"/><text x="23" y="69" fill="#1b1838">b</text><rect x="38" y="18" width="34" height="38" rx="8" fill="#ffc918"/><text x="55" y="47" fill="#1b1838">a</text><rect x="62" y="52" width="34" height="38" rx="8" fill="#fff"/><text x="79" y="81" fill="#1b1838">c</text></g>']];
+const playV = () => `<div class="in g"><h1>Play for XP</h1><p class="soft">${pool().length > 10 || Object.keys(pr().srs).length >= 10 ? "Games use the words you have learned so far." : "Games use the first unit until you have learned ten words."}</p>${GAMES.map(g => `<button class="game" style="background:${g[3]}" data-a="play" data-v="${g[0]}"><svg viewBox="0 0 100 96" aria-hidden="true">${g[4]}</svg><span><h2>${g[1]}</h2><p>${g[2]}</p>${g[0] === "rush" && P().n.rush ? `<p><b>Best: ${P().n.rush}</b></p>` : ""}</span></button>`).join("")}</div>`;
+const wordRows = () => { const p = P(), s = pr().srs, z = norm(q), ws = Object.keys(s).filter(k => k[0] === "w").map(k => [W[+k.slice(1)], s[k]]).filter(([w]) => !z || norm(w[p.lang]).includes(z) || w[p.base].toLowerCase().includes(q.trim().toLowerCase())); return ws.map(([w, r]) => `<div class="li"><span class="e">${w.pic}</span><span class="m"><b lang="${p.lang}">${esc(w[p.lang])}</b><br><span class="soft" lang="${p.base}">${esc(w[p.base])}</span></span><span class="dots" role="img" aria-label="Strength ${r.b} of 5">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= r.b ? "on" : ""}"></i>`).join("")}</span>${canHear() ? sayBtn(w[p.lang], "mini") : ""}</div>`).join("") || `<p class="soft">No match.</p>`; };
+const words = () => { const n = Object.keys(pr().srs).filter(k => k[0] === "w").length, d = due().length; return n ? `<div class="in g"><h1>${n} ${LANGS[P().lang].n} ${n === 1 ? "word" : "words"} met</h1><p>${d ? `${d} ${d === 1 ? "item is" : "items are"} ready for review today. Reviewing just before you forget is what makes words stick.` : "Nothing is due today. You can still practise your weakest words."}</p><button class="btn" data-a="review">${d ? "Review now" : "Practise weak words"}</button><input class="f" id="wq" type="search" aria-label="Search your words" placeholder="Search your words" value="${esc(q)}"><div id="wl">${wordRows()}</div></div>` : `<div class="in g" style="text-align:center;padding-top:40px">${bird(P().av).replace("<svg", '<svg width="150" style="margin:auto"')}<h1>Your word nest is empty</h1><p>Every word you meet lands here, and comes back for review just before you would forget it.</p><button class="btn" data-a="node" data-v="0-0">${t("start")}</button></div>`; };
+const table = () => { const w = week(), me = P(); let r = [...A.ps.map(p => ({ ...p, mine: p.id === me.id })), ...[...others, ...(A.fr || [])].map(o => ({ fr: !!o.id, name: String(o.name || "Player").slice(0, 18), av: +o.av || 0, xp: +o.xp || 0, wk: o.wk, wx: +o.wx || 0, lang: o.lang }))].map(o => ({ ...o, v: tab === "week" ? (o.wk === w ? o.wx : 0) : o.xp })); if (tab === "week" && A.bots) r.push(...BOTS.map(b => ({ name: b[0], av: b[1], v: botXp(b), bot: 1 }))); r.sort((a, b) => b.v - a.v || !!b.mine - !!a.mine); return r.slice(0, 50).map((o, i) => `<div class="tb ${o.mine ? "me" : ""}"><span class="p">${i + 1}</span>${bird(o.av)}<span class="n">${esc(o.name)}<br><small>${o.bot ? "Practice bot" : `${RANKS[rank(o.xp)][0]}${LANGS[o.lang] ? ", " + LANGS[o.lang].n : ""}`}</small></span><b>${o.v} XP</b></div>`).join(""); };
+const ranks = () => { const p = P(), r = rank(p.xp), nx = RANKS[r + 1], a = RANKS[r][1]; return `<div class="in g" style="gap:18px"><div class="row" style="background:var(--sun);color:#1b1838;border-radius:28px;padding:18px">${bird(p.av).replace("<svg", '<svg width="92" style="flex:none"')}<div style="flex:1"><h1>${RANKS[r][0]}</h1><p>${nx ? `${nx[1] - p.xp} XP to ${nx[0]}` : "Top rank reached"}</p><div class="bar" style="background:#c99700;margin-top:8px"><i style="background:#1b1838;width:${nx ? (p.xp - a) / (nx[1] - a) * 100 : 100}%"></i></div></div></div>
+<div class="g" style="gap:8px"><div class="seg"><button data-a="tab" data-v="week" aria-pressed="${tab === "week"}">This week</button><button data-a="tab" data-v="all" aria-pressed="${tab === "all"}">All time</button></div><div>${table()}</div>${tab === "week" ? `<p class="soft sm">The table resets every Monday. Finish in the top three to win a trophy.</p><button class="btn ghost" data-a="bots">${A.bots ? "Hide practice bots" : "Show practice bots"}</button>` : ""}<p class="soft sm">Your score stays on this device unless you send a friend code.</p></div>${friends()}<h2>All ten ranks</h2><div class="lad">${RANKS.map((x, i) => `<div class="${i === r ? "cur" : i > r ? "far" : ""}"><span>${i + 1}</span><span>${x[0]}</span><span>${x[1]} XP</span></div>`).reverse().join("")}</div></div>`; };
+const me = () => { const p = P(), had = badgeSet(), ds = Array.from({ length: 7 }, (_, i) => plus(i - 6)), mx = Math.max(p.goal, ...ds.map(d => p.days[d] || 0)); return `<div class="in g" style="gap:24px"><div class="g"><h1>${esc(p.name)}</h1><p>${streak(p)}-day streak, best ${p.n.best}. ${known(p)} words met in all languages. ${p.cups.length} ${p.cups.length === 1 ? "trophy" : "trophies"}.</p><div class="avs">${BIRDS.map((_, i) => `<button data-a="av" data-v="${i}" aria-pressed="${i === p.av}" aria-label="Bird ${i + 1}">${bird(i)}</button>`).join("")}</div></div>
+<div class="g"><h2>XP in the last seven days</h2><div class="wk">${ds.map(d => { const v = p.days[d] || 0, dt = new Date(d + "T12:00"); return `<div>${v || ""}<i style="height:${v / mx * 80}px"></i>${"SMTWTFS"[dt.getDay()]}</div>`; }).join("")}</div></div>
+<div class="g"><h2>Badges: ${had.length} of ${BADGES.length}</h2><div class="bad">${BADGES.map(b => `<div class="${had.includes(b[0]) ? "" : "off"}"><b>${had.includes(b[0]) ? "★ " : ""}${b[0]}</b><span class="sm">${b[1]}</span></div>`).join("")}</div></div>
+<div class="g"><h2>Settings</h2><label for="rn">Name</label><input class="f" id="rn" maxlength="18" value="${esc(p.name)}"><span>Daily goal</span><div class="seg">${[20, 30, 60, 100].map(g => `<button data-a="goal" data-v="${g}" aria-pressed="${g === p.goal}">${g} XP</button>`).join("")}</div>${p.lang === "en" ? "" : `<span>Explain things in</span><div class="seg">${[["en", "English"], ["hi", "हिंदी"]].map(([k, n]) => `<button data-a="base" data-v="${k}" aria-pressed="${k === p.base}">${n}</button>`).join("")}</div>`}<button class="btn ghost" data-a="snd">Sound effects: ${A.sound ? "on" : "off"}</button></div>
+<div class="g"><h2>Players on this app</h2><p class="soft">Family or friends can share this phone, each with their own trail and rank.</p>${A.ps.map(o => `<div class="tb ${o.id === p.id ? "me" : ""}">${bird(o.av)}<span class="n">${esc(o.name)}<br><small>${o.xp} XP</small></span>${o.id === p.id ? "<span>Playing</span>" : `<button style="font-weight:800" data-a="sw" data-v="${o.id}">Switch</button>`}<button aria-label="Remove ${esc(o.name)}" class="x" data-a="rm" data-v="${o.id}">×</button></div>`).join("")}<button class="btn" data-a="add">Add a player</button></div><p class="soft sm">${synced ? "Progress is saved to your account." : "Progress is saved in this browser only."} Portuguese is Brazilian, Spanish is from Spain.</p></div>`; };
+const modal = h => { mod.innerHTML = h ? `<div class="mod" data-a="mclose"><div role="dialog" aria-modal="true">${h}</div></div>` : ""; mod.querySelector("button")?.focus(); };
+/* Friend codes: a small snapshot of a player's score that friends send each other, so nobody needs edit access */
+const HOME = location.href.split(/[?#]/)[0];
+const myCode = () => { const p = P(); roll(p); return "MACAW-" + btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify([p.id, p.name, p.av, p.xp, p.wk, p.wx, p.lang, Date.now()])))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=/g, "") + "."; };
+const readCode = txt => { try { const m = /MACAW-([\w-]+)\./.exec(txt.replace(/\s+/g, " ")); if (!m) return null; const v = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0)))), num = (x, top) => Math.min(top, Math.max(0, Math.floor(+x) || 0)); if (!Array.isArray(v) || !/^p\w{1,20}$/.test(v[0])) return null; return { id: v[0], name: String(v[1]).slice(0, 18) || "Player", av: num(v[2], 5), xp: num(v[3], 9999999), wk: String(v[4]).slice(0, 10), wx: num(v[5], 9999999), lang: LANGS[v[6]] ? v[6] : "es", at: num(v[7], Date.now()) }; } catch { return null; } };
+const friends = () => `<div class="tip g" style="margin:0"><h2>${two("Play with friends", "दोस्तों के साथ खेलें")}</h2><p>${two("Send your friend code. When a friend sends theirs back, add it here and they join your table.", "अपना फ़्रेंड कोड भेजें। दोस्त अपना कोड भेजे, तो यहाँ जोड़ें और वह आपकी तालिका में आ जाएगा।")}</p><button class="btn" data-a="fcopy">${two("Copy my friend code", "मेरा फ़्रेंड कोड कॉपी करें")}</button><button class="btn ghost" data-a="fadd">${two("Add a friend", "दोस्त जोड़ें")}</button></div>${(A.fr || []).length ? `<div>${A.fr.map(f => `<div class="tb">${bird(f.av)}<span class="n">${esc(f.name)}<br><small>${two("Score from", "स्कोर की तारीख़")} ${new Date(f.at).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}</small></span><button class="x" data-a="frm" data-v="${esc(f.id)}" aria-label="Remove ${esc(f.name)}">×</button></div>`).join("")}</div><p class="soft sm">${two("Scores don't update by themselves. Swap new codes to refresh them.", "स्कोर अपने आप नहीं बदलते। नया कोड लेकर फिर से जोड़ें।")}</p>` : ""}`;
+let last = "";
+const render = () => { const p = P(); if (p) { roll(p); if (!LANGS[p.lang]) p.lang = "es"; document.documentElement.style.setProperty("--c", LANGS[p.lang].col); } const full = !p || adding || busyView(), k = !p || adding ? "w" : L ? "L" + L.i : G ? "G" : T ? "T" + T.ph + T.qi + T.r : C ? "C" : view; if (view === "talk" && p?.lang !== "en") view = "learn"; nav.hidden = !!full; nav.style.display = full ? "none" : "";
+  app.innerHTML = !p || adding ? welcome() : L ? lesson() : G ? game() : T ? story() : C ? chat() : { talk, learn, play: playV, words, ranks, me }[view](); if (k !== last) app.scrollTop = 0; last = k;
+  if (!full) nav.innerHTML = ["learn", ...(p.lang === "en" ? ["talk"] : []), "play", "words", "ranks", "me"].map(v => `<button data-a="nav" data-v="${v}" ${v === view ? 'aria-current="page"' : ""}>${I[v]}${t(v)}</button>`).join(""); if (C) { const e = $("#cb"); if (e) e.scrollTop = e.scrollHeight; } };
+
+/* ---------- actions ---------- */
+const check = () => { const x = L.it[L.i], l = L.lang; if (L.res) return; if (x.t === "type") { L.typed = $("#ans").value; if (!L.typed.trim()) return; const r = typed(L.typed, W[x.w], l); answer(r > 0, r === 2 ? (bare(L.typed, l) === bare(W[x.w][l], l) ? t("accent") : P().base === "hi" ? "वर्तनी जाँचें" : "Check the spelling") : ""); } else if (x.t === "say" || x.t === "dict") { L.typed = $("#ans").value; if (!L.typed.trim()) return; if (listening) dic?.stop?.(); const h = heard(L.typed, S[x.s][l]), ok = h.s >= (x.t === "say" ? .7 : .85); if (x.t === "say" && ok) P().n.say = (P().n.say || 0) + 1; answer(ok, h.miss.length ? `${t("close")}: ${h.miss.join(", ")}` : ""); } else if (L.pick.length) answer(L.pick.map(i => norm(x.tiles[i])).join(" ") === toks(S[x.s][l]).map(norm).join(" ")); };
+const leave = () => { L = null; render(); };
+const ACT = {
+  fcopy: async () => { const p = P(), m = `${p.name} is learning ${LANGS[p.lang].n} on Macaw with ${p.xp} XP. Can you beat me?\nPlay: ${HOME}\nThen open Ranks, tap Add a friend and paste this whole message:\n${myCode()}`; try { await navigator.clipboard.writeText(m); toast(two("Copied. Paste it to your friend on WhatsApp.", "कॉपी हो गया। इसे WhatsApp पर दोस्त को भेजें।")); } catch { modal(`<h2>${two("Copy this message", "यह संदेश कॉपी करें")}</h2><textarea class="f" id="fcode" rows="6" readonly aria-label="Friend code">${esc(m)}</textarea><button class="btn" data-a="mclose">${t("done")}</button>`); $("#fcode").select(); } },
+  fadd: () => { modal(`<h2>${two("Add a friend", "दोस्त जोड़ें")}</h2><label for="fin">${two("Paste the message your friend sent you", "दोस्त का भेजा संदेश यहाँ पेस्ट करें")}</label><textarea class="f" id="fin" rows="4"></textarea><p id="ferr" role="alert" style="color:var(--no)"></p><button class="btn" data-a="fsave">${two("Add", "जोड़ें")}</button><button class="btn ghost" data-a="mclose">${two("Cancel", "रद्द करें")}</button>`); $("#fin").focus(); },
+  fsave: () => { const f = readCode($("#fin").value), say = m => $("#ferr").textContent = m; if (!f) return say(two("That isn't a complete friend code. Copy your friend's whole message and try again.", "यह पूरा फ़्रेंड कोड नहीं है। दोस्त का पूरा संदेश कॉपी करके फिर कोशिश करें।")); if (A.ps.some(p => p.id === f.id)) return say(two("That's your own code. Send it to a friend instead.", "यह आपका अपना कोड है। इसे दोस्त को भेजें।")); const old = (A.fr || []).find(x => x.id === f.id); if (old && old.at > f.at) return say(two("You already have a newer score for this friend.", "इस दोस्त का नया स्कोर पहले से जुड़ा है।")); A.fr = [...(A.fr || []).filter(x => x.id !== f.id), f]; modal(); save(); render(); good(); toast(two(`${f.name} is in your table.`, `${f.name} आपकी तालिका में है।`)); },
+  frm: v => { A.fr = (A.fr || []).filter(x => x.id !== v); save(); render(); },
+  mic: () => { if (listening) return dic.stop?.(); const e = $("#ans") || $("#ci"); micBase = e?.value || ""; const pr1 = dic.start(); hush(); pr1?.catch?.(x => { if (x?.code === "not_granted") { dic = null; render(); } }); },
+  story: v => { T = { id: +v, ph: "hear", now: -1, far: -1, qi: 0, ok: 0, r: 0, xp: 0 }; render(); if (canHear()) playStory(0); },
+  splay: () => T.ph === "hear" ? playStory(0) : (async () => { const me = ++run, s = STORIES[T.id]; for (const l of s.lines) { if (!T || run !== me) return; await speak(l[1], T.slow, l[0]); } })(),
+  sslow: () => { T.slow = !T.slow; render(); }, stxt: () => { T.txt = !T.txt; render(); }, shi: () => { T.hi = !T.hi; render(); },
+  sline: v => { run++; const l = STORIES[T.id].lines[v]; T.now = +v; paintLine(); if (canHear()) speak(l[1], T.slow, l[0]); },
+  squiz: () => { run++; hush(); T.ph = "quiz"; T.o = shuf(STORIES[T.id].qs[0].slice(1)); render(); },
+  sans: v => { if (T.sel) return; T.sel = v; if (v === STORIES[T.id].qs[T.qi][1]) { T.ok++; good(); } else bad(); render(); },
+  snext: () => { const s = STORIES[T.id]; T.qi++; T.sel = null; if (T.qi < s.qs.length) { T.o = shuf(s.qs[T.qi].slice(1)); return render(); } run++; hush(); sto()[T.id] = Math.max(sto()[T.id] || 0, T.ok); today().sto++; T.xp = 5 + T.ok * 4; T.up = gain(T.xp); T.ph = "end"; save(); render(); win(); },
+  srole: () => { T.ph = "role"; T.r = 0; T.up = ""; roleGo(); }, rshow: () => { T.v = $("#ans").value; T.show = 1; render(); if (canHear()) speak(STORIES[T.id].lines[T.r][1], T.slow, "B"); },
+  rcheck: () => { const v = $("#ans").value; if (!v.trim()) return; if (listening) dic?.stop?.(); const h = heard(v, STORIES[T.id].lines[T.r][1]); T.res = { ok: h.s >= .6, miss: h.miss }; T.v = v; if (T.res.ok) { P().n.say = (P().n.say || 0) + 1; good(); } else bad(); save(); render(); if (canHear()) speak(STORIES[T.id].lines[T.r][1], T.slow, "B"); },
+  rnext: () => { T.r++; roleGo(); }, sclose: () => { run++; hush(); T = null; render(); },
+  chat: v => { C = { id: +v, m: [], xp: 0 }; micBase = ""; turn(); }, csay: v => canHear() && speak(C.m[v].t, 0, "A"), cretry: () => turn(),
+  cclose: () => { hush(); if (listening) dic?.stop?.(); C = null; render(); },
+  chint: async () => { const c = C; c.busy = 1; render(); try { const r = await ask.json(`A Hindi-speaking English learner is in this role play: ${SCENES[c.id][2]}.\nConversation so far:\n${c.m.map(x => (x.me ? "Learner: " : "Partner: ") + x.t).join("\n")}\nSuggest one short, natural thing the learner could say next. Answer with JSON only: {"en": string, "hi": string (Hindi meaning)}`, { cache: false }); if (C === c && r?.en) c.hint = { en: String(r.en), hi: String(r.hi || "") }; } catch (e) { toast(errText(e)); } if (C === c) { c.busy = 0; render(); } },
+  cend: async () => { const c = C; c.busy = 1; render(); let f = null; try { f = await ask.json(`A Hindi-speaking learner just practised spoken English. Transcript:\n${c.m.map(x => (x.me ? "Learner: " : "Partner: ") + x.t).join("\n")}\nGive honest, kind feedback. Quote only what the learner really said, ignore punctuation and capitals, and list no fixes if there were no mistakes. Answer with JSON only: {"good": string (one specific thing they did well, in simple Hindi), "fixes": [up to 3 of {"said": string, "better": string, "why": string in simple Hindi}], "phrase": string (one useful English phrase for this situation)}`, { cache: false }); } catch (e) { toast(errText(e)); }
+    if (C !== c) return; c.busy = 0; if (!f) return render(); P().n.chat = (P().n.chat || 0) + 1; today().talk++; c.f = { good: String(f.good || ""), phrase: String(f.phrase || ""), fixes: (Array.isArray(f.fixes) ? f.fixes : []).slice(0, 3).map(x => ({ said: String(x?.said || ""), better: String(x?.better || ""), why: String(x?.why || "") })) }; save(); render(); win(); },
+  nav: v => { view = v; render(); }, dl: v => { draft.lang = v; render(); }, db: v => { draft.base = v; render(); }, cancel: () => { adding = false; render(); },
+  go: () => { const p = mk(draft); A.ps.push(p); A.cur = p.id; adding = false; draft.name = ""; view = "learn"; save(); render(); app.scrollTop = 0; },
+  langs: () => modal(`<h2>Switch language</h2><p class="soft">Each language keeps its own trail. XP adds up across all of them.</p><div class="langs">${Object.entries(LANGS).map(([k, v]) => `<button style="--k:${v.col}" data-a="lang" data-v="${k}" aria-pressed="${k === P().lang}">${v.own}<small>${Object.keys(P().prog[k]?.st || {}).length} of ${k === "en" ? UNITS.length * 5 : BASE_UNITS * 4} done</small></button>`).join("")}</div>`),
+  lang: v => { const p = P(); p.lang = v; p.base = v === "en" ? "hi" : p.ui || "en"; q = ""; modal(); save(); render(); app.scrollTop = 0; },
+  tip: v => { const p = P(), u = UNITS[v], h = p.base === "hi" ? 1 : 0; modal(`<h2>${u.name[h]}</h2><p style="font-size:19px">${esc(u.tips[p.lang][h])}</p><button class="btn" data-a="mclose">${t("got")}</button>`); },
+  node: v => { const [u, n] = v.split("-").map(Number); open(u, n) ? begin("les", u, n) : toast("Finish the lesson before it, or pass this unit's crown challenge."); },
+  review: () => begin("rev"), mclose: () => modal(), say: v => speak(v), slow: v => speak(v, 1),
+  opt: v => { const x = L.it[L.i]; if (L.res) return; L.sel = x.t === "gap" ? v : +v; answer(L.sel === (x.t === "gap" ? x.a : x.w)); },
+  nolisten: () => { mute = true; const x = L.it; for (let i = L.i; i < x.length; i++) { if (x[i].t === "hear") x[i].t = "word"; if (x[i].t === "hbuild") x[i].t = "build"; if (x[i].t === "dict") x[i] = X.build(x[i].s); } render(); setTimeout(() => mute = false, 9e5); },
+  nospeak: () => { L.it = L.it.filter((x, i) => i < L.i || x.t !== "say"); L.tot = L.it.filter((x, i) => !/^new/.test(x.t) && !x.redo).length; L.i--; step(); },
+  tile: v => { L.pick.push(+v); render(); }, unpick: v => { L.pick = L.pick.filter(i => i !== +v); render(); }, check, step,
+  key: v => { const e = $("#ans"), a = e.selectionStart, b = e.selectionEnd; e.setRangeText(v, a, b, "end"); e.focus(); },
+  pair: v => { const x = L.it[L.i]; L.bad = null; if (!L.sel || L.sel[0] === v[0]) { L.sel = L.sel === v ? null : v; if (v[0] === "l" && canHear()) speak(W[+v.slice(1)][L.lang]); return render(); } const a = +L.sel.slice(1), b = +v.slice(1); if (a === b) { x.ok.push(a); L.sel = null; good(); if (x.ok.length === x.l.length) { if (!x.err) { L.first++; L.combo++; L.top = Math.max(L.top, L.combo); } L.xp += 4; save(); render(); return setTimeout(() => L?.it[L.i] === x && step(), 450); } } else { x.err = 1; L.combo = 0; L.bad = [L.sel, v]; L.sel = null; bad(); } render(); },
+  quit: () => modal(`<h2>${t("lost")}</h2><button class="btn" data-a="mclose">${t("stay")}</button><button class="btn ghost" data-a="leave">${t("quit")}</button>`), leave: () => { modal(); leave(); }, close: leave, redo: () => begin(L.kind, L.u, L.n),
+  play, gclose: () => { clearInterval(clock); G = null; render(); },
+  rush: v => { const ok = !!+v === G.q.ok; if (ok) { G.score++; G.combo++; good(); } else { G.combo = 0; bad(); toast(`${W[G.q.w][P().lang]} = ${W[G.q.w][P().base]}`); } rushQ(); render(); },
+  flip: v => { if (G.up.length > 1) return; const g = G; g.up.push(+v); const c = g.cards[v]; if (!c[1] && canHear()) speak(W[c[0]][P().lang]); if (g.up.length === 2) { g.n++; const [a, b] = g.up.map(i => g.cards[i][0]); if (a === b) { g.ok.push(a); g.up = []; good(); if (g.ok.length === 6) { render(); return setTimeout(() => G === g && gameOver(), 700); } } else setTimeout(() => { if (G === g) { g.up = []; render(); } }, 1000); } render(); },
+  let: v => { const z = G.q; if (z.res != null) return; z.pick.push(+v); if (z.pick.length === z.z.length) { z.res = z.pick.map(i => z.z[i]).join("") === z.a; if (z.res) { G.score++; good(); } else bad(); if (canHear()) speak(W[z.w][P().lang]); } render(); },
+  unlet: v => { if (G.q.res == null) { G.q.pick = G.q.pick.filter(i => i !== +v); render(); } }, scrnext: () => { G.n++; if (G.n >= 8) return gameOver(); scrQ(); render(); },
+  tab: v => { tab = v; render(); }, bots: () => { A.bots = !A.bots; save(); render(); }, av: v => { P().av = +v; save(); render(); }, goal: v => { P().goal = +v; save(); render(); }, base: v => { P().base = P().ui = v; save(); render(); }, snd: () => { A.sound = !A.sound; save(); render(); good(); },
+  sw: v => { A.cur = v; view = "learn"; save(); render(); }, add: () => { adding = true; render(); },
+  rm: v => { const p = A.ps.find(o => o.id === v); modal(`<h2>Remove ${esc(p.name)}?</h2><p>Their ${p.xp} XP and all progress will be deleted. This can't be undone.</p><button class="btn" data-a="mclose">Keep</button><button class="btn ghost" data-a="rmy" data-v="${v}">Remove</button>`); },
+  rmy: v => { A.ps = A.ps.filter(o => o.id !== v); A.del = [...(A.del || []), v]; if (A.cur === v) A.cur = A.ps[0]?.id || null; modal(); save(); render(); }
+};
+document.addEventListener("click", e => { const b = e.target.closest("[data-a]"); if (!b || b.disabled) return; if (b.classList.contains("mod") && e.target !== b) return; ACT[b.dataset.a]?.(b.dataset.v); });
+document.addEventListener("submit", e => { e.preventDefault(); if (e.target.id === "tf") check(); if (e.target.id === "cf") send(); });
+document.addEventListener("input", e => { const v = e.target.value; if (e.target.id === "nm") draft.name = v; if (e.target.id === "ans") { if (L) L.typed = v; else if (T) T.v = v; } if (e.target.id === "ci" && C) C.v = v; if (e.target.id === "wq") { q = v; $("#wl").innerHTML = wordRows(); } if (e.target.id === "rn" && v.trim()) { P().name = v.trim(); save(); } });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && T?.ph === "role" && e.target.id === "ans") return ACT.rcheck(); if (e.key === "Escape" && mod.innerHTML) return modal(); if (!L || L.end || mod.innerHTML || e.target.tagName === "INPUT") return; const n = +e.key; if (n >= 1 && n <= 4 && !L.res) document.querySelectorAll('[data-a="opt"]')[n - 1]?.click(); else if (e.key === "Enter" && e.target.tagName !== "BUTTON") document.querySelector(".foot .btn")?.click(); });
+
+const boot = d => { if (P() && d?.T) { T = d.T; view = "talk"; } else if (P() && d?.C) { C = d.C; C.busy = 0; view = "talk"; } if (d?.L && P()) { L = d.L; view = d.view || view; } if (d?.draft) { draft = d.draft; adding = !!d.adding; } render(); link(); };
+window.claude?.hot?.snapshot(() => ({ L, T, C, view, draft, adding }));
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data);
+}
+</script>
+</body></html>
